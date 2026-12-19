@@ -1,5 +1,5 @@
 ﻿<meta charset="utf-8">
-<title>첫 출근</title>
+<title>이사원의 첫 출근</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -176,13 +176,13 @@
 
   .mail {
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7;
-    width: min(720px, calc(100vw - 32px)); height: min(440px, calc(100% - 120px));
+    width: min(860px, calc(100vw - 32px)); height: min(560px, calc(100% - 100px));
     background: var(--screen); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
     display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(43, 47, 54, 0.3);
   }
   .mail header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 10px 16px; background: var(--accent); color: var(--paper); font-size: 13px; }
   .mail header button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.4); background: transparent; color: var(--paper); cursor: pointer; }
-  .mail-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr; }
+  .mail-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 270px 1fr; }
   #mail-list { list-style: none; margin: 0; padding: 0; overflow: auto; border-right: 1px solid var(--line); }
   #mail-list button { width: 100%; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); cursor: pointer; }
   #mail-list button[aria-current="true"] { background: var(--accent-soft); }
@@ -192,7 +192,23 @@
   #mail-read { padding: 16px 20px; overflow: auto; min-width: 0; }
   #mail-read h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; text-wrap: balance; }
   #mail-read .meta { font-size: 11.5px; color: var(--ink-soft); margin-bottom: 14px; }
-  #mail-read p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; max-width: 60ch; }
+  #mail-read p { margin: 0 0 8px; font-size: 14px; line-height: 1.7; max-width: 64ch; }
+  #mail-read p.ind { padding-left: 1.2em; margin-top: -4px; }
+  #mail-read p.mh { margin: 16px 0 4px; font-weight: 700; color: var(--ink); }
+  #mail-read .mhdr { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 8px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.5; }
+  #mail-read .mhdr dt { color: var(--ink-soft); }
+  #mail-read .mhdr dd { margin: 0; color: var(--ink); word-break: break-all; }
+  #mail-read .matt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; font-size: 11.5px; }
+  #mail-read .matt b { font-weight: 600; color: var(--ink-soft); margin-right: 2px; }
+  #mail-read .matt span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--accent-soft); }
+  #mail-read .msig { margin: 16px 0 4px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.65; color: var(--ink-soft); }
+  #mail-read .msig div:first-child { font-weight: 600; color: var(--ink); }
+  #mail-read .mquote { margin-top: 18px; padding-left: 12px; border-left: 3px solid var(--line); color: var(--ink-soft); }
+  #mail-read .mquote .qh { font-size: 11.5px; line-height: 1.6; margin-bottom: 10px; }
+  #mail-read .mquote p { font-size: 13px; }
+  #mail-list .from { display: flex; justify-content: space-between; gap: 8px; }
+  #mail-list .from em { font-style: normal; font-size: 10.5px; white-space: nowrap; }
+  #mail-list .subj { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   .endcard {
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 9;
@@ -403,8 +419,22 @@
   /* ── UI tone: company stationery ── */
   .hud, .quest { border-radius: 18px; box-shadow: 0 10px 30px rgba(29, 38, 51, 0.12); }
   .hud { z-index: 4; }
+  /* 상황 카드로만 진행하는 날(재택, 출장, 워크숍, 회식, 월급날): 3D 사무실 대신 차분한 배경 */
+  /* 어두운 남색: 카드에 집중하기 쉽게 */
+  /* !important: 시간대 프리셋이 body에 배경색을 직접 넣어서 그걸 이겨야 해요 */
+  body.cardday { background: radial-gradient(circle at 50% 38%, #3b4763 0%, #252e42 55%, #161b28 100%) !important; }
+  body.cardday #c, body.cardday #hint, body.cardday #quest, body.cardday #tags, body.cardday #prompts { visibility: hidden; }
+  /* 펼친 설정창은 아침 일정 카드(9)보다 위에: 작은 화면에서 겹쳐도 날짜 이동을 누를 수 있게 */
+  .hud:not(.collapsed) { z-index: 10; }
   .quest { z-index: 3; }
-  .brand h1 { font-family: var(--font-fun); font-weight: 400; font-size: 20px; letter-spacing: 0; }
+  /* 설정창: 제목 없이 버튼만. 접으면 작은 '설정' 알약 하나, 펼쳐도 폭 240px */
+  .hud { box-sizing: border-box; width: min(240px, calc(100vw - 24px)); padding: 10px 12px 8px; gap: 10px; }
+  /* 접기 버튼은 접었을 때의 '설정' 버튼과 같은 자리(왼쪽 위)에 */
+  .brand { justify-content: flex-start; }
+  .hud:not(.collapsed) .brand { margin: -4px 0 0 -6px; }
+  .brand button { font-size: 11px; padding: 3px 10px; }
+  .hud.collapsed { width: auto; padding: 6px; gap: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hud.collapsed .brand button { padding: 5px 12px; background: var(--paper-a); box-shadow: 0 4px 14px rgba(29, 38, 51, 0.12); }
   .presets button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
   .q-day { font-family: var(--font-fun); font-weight: 400; font-size: 14px; letter-spacing: 0; color: var(--accent); }
   .q-time { font-family: var(--font-fun); font-weight: 400; font-size: 24px; }
@@ -515,7 +545,9 @@
   .endcard .cd-txt button { margin: 0; padding: 0 18px; }
   .cd-ex { display: flex; flex-wrap: wrap; gap: 6px; }
   .endcard .cd-ex button { margin: 0; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: #ffffff; color: var(--ink); font-family: var(--font-ui); font-size: 12.5px; }
-  .cd-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
+  .cd-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+  .endcard button.cd-again { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .endcard button.cd-again:hover { border-color: var(--ink-soft); }
   .cd-note { margin: 0; font-size: 11.5px; color: var(--ink-faint); }
   .fin-head { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
   .fin-grade { font-family: var(--font-fun); font-size: 54px; line-height: 1; color: #2f4a7c; }
@@ -557,7 +589,19 @@
   .t-cont { font-family: var(--font-fun); font-size: 18px; padding: 12px 22px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.14); color: #ffffff; cursor: pointer; }
   .t-cont:hover { background: rgba(255, 255, 255, 0.24); }
   .day-jump { display: flex; gap: 6px; }
-  .day-jump select { flex: 1; min-width: 0; font: inherit; font-size: 12px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+  .day-jump { flex-wrap: wrap; }
+  .day-jump #jump-go, .day-jump #jump-new { flex: 1; }
+  .day-jump .dj-btn { flex: 1 0 100%; min-width: 0; padding: 7px 10px; display: flex; align-items: center; gap: 6px; text-align: left; }
+  /* 이름이 길면 "…"으로 자르지 않고 조금 작게, 촘촘하게, 필요하면 두 줄로 */
+  .dj-name { flex: 1; min-width: 0; font-size: 12px; letter-spacing: -0.03em; line-height: 1.3; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+  .dj-list li .dj-name { font-size: 12px; }
+  .dj-btn::after { content: ''; flex: none; width: 6px; height: 6px; margin: 0 2px 3px 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: .6; }
+  .dj-btn[aria-expanded="true"]::after { transform: rotate(-135deg); margin-bottom: -3px; }
+  .dj-list { flex: 1 0 100%; box-sizing: border-box; list-style: none; margin: 0; padding: 4px; max-height: 260px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+  .dj-list li { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 7px; font-size: 12.5px; cursor: pointer; }
+  .dj-list li:hover, .dj-list li.on { background: var(--accent-soft); }
+  .dj-list li[aria-selected="true"] { font-weight: 700; }
+  .dj-list .dc-kind, .dj-btn .dc-kind { flex: none; font-size: 10.5px; padding: 2px 8px; }
   .day-jump button { font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
 
   /* ── title screen: the new-hire ID badge over the room ── */
@@ -575,7 +619,7 @@
   @media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
   .strap { position: absolute; left: 50%; bottom: 100%; width: 22px; height: 150vh; margin-left: -11px; background: repeating-linear-gradient(180deg, #3f7de0 0 26px, #3570d0 26px 28px); }
   .clip { position: relative; width: 36px; height: 16px; margin: 0 auto -4px; border-radius: 4px 4px 2px 2px; background: linear-gradient(#e7e9ec, #aab0b8); }
-  .card { background: #ffffff; color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); text-align: center; padding-bottom: 12px; }
+  .badge .card { background: #ffffff; color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); text-align: center; padding-bottom: 12px; }
   .c-top { background: var(--accent); color: #ffffff; font-family: var(--font-fun); font-size: 15px; padding: 9px 0 7px; }
   .c-top i { display: block; width: 46px; height: 8px; margin: 0 auto 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.85); }
   .c-photo { position: relative; width: 86px; height: 100px; margin: 12px auto 8px; border-radius: 8px; background: linear-gradient(#e7eef8, #d4deec); overflow: hidden; }
@@ -587,8 +631,10 @@
   .c-bar { height: 22px; margin: 10px 22px 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
   .c-no { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
   .t-text { min-width: 0; padding-bottom: 6px; }
-  .t-title { margin: 0; font-family: var(--font-fun); font-weight: 400; font-size: clamp(64px, 11vw, 120px); line-height: 1; letter-spacing: -0.01em; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25); }
-  .t-sub { margin: 12px 0 22px; max-width: 34ch; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; }
+  .t-title { margin: 0; font-family: var(--font-fun); font-weight: 400; font-size: clamp(56px, 11vw, 120px); line-height: 1.05; word-break: keep-all; letter-spacing: -0.01em; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25); }
+  .t-pre { display: block; font-size: 0.42em; line-height: 1.2; color: var(--lime); letter-spacing: 0.02em; margin-bottom: 0.08em; }
+  .t-main { display: block; font-size: 1.2em; line-height: 1; }
+  .t-sub { margin: 12px 0 22px; max-width: 34ch; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; word-break: keep-all; }
   .t-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .t-start { font-family: var(--font-fun); font-size: 22px; padding: 14px 34px; border-radius: 16px; border: 0; background: var(--lime); color: var(--ink); cursor: pointer; box-shadow: 0 6px 0 #9aa62a; transition: transform 0.08s, box-shadow 0.08s; }
   .t-start:hover { background: #d9e65a; }
@@ -611,7 +657,7 @@
 
 <canvas id="c" tabindex="0" aria-label="3D 사무실 장면"></canvas>
 
-<section class="title" id="title" aria-label="첫 출근 타이틀">
+<section class="title" id="title" aria-label="이사원의 첫 출근 타이틀">
   <div class="t-wrap">
     <div class="badge" aria-hidden="true">
       <div class="strap"></div>
@@ -619,14 +665,14 @@
       <div class="card">
         <div class="c-top"><i></i>누리컴퍼니</div>
         <div class="c-photo"><i></i><b></b></div>
-        <div class="c-name">신입 사원</div>
+        <div class="c-name">이사원</div>
         <div class="c-team">마케팅팀 · 5층</div>
         <div class="c-bar"></div>
         <div class="c-no">사번 2026-1119</div>
       </div>
     </div>
     <div class="t-text">
-      <h2 class="t-title">첫 출근</h2>
+      <h2 class="t-title" aria-label="이사원의 첫 출근"><span class="t-pre">이사원의</span><span class="t-main">첫 출근</span></h2>
       <p class="t-sub">오전 8시 55분, 5층 마케팅팀. 인사부터 퇴근까지 신입의 하루를 무사히 마쳐 봐요.</p>
       <div class="t-actions">
         <button type="button" class="t-start" id="t-start">출근하기</button>
@@ -641,26 +687,23 @@
 
 <div class="hud" id="hud">
   <div class="brand">
-    <div>
-      <h1>첫 출근</h1>
-    </div>
     <button type="button" id="hud-toggle" aria-expanded="true">접기</button>
   </div>
   <div>
-    <div class="label" style="margin-bottom:6px">소리</div>
-    <div class="sound-row">
-      <button type="button" id="h-bgm" aria-pressed="true">배경음</button>
-      <button type="button" id="h-sfx" aria-pressed="true">효과음</button>
-    </div>
-  </div>
-  <div>
-    <div class="label" style="margin-bottom:6px">진행 · 발표용 날짜 이동</div>
     <div class="day-jump">
-      <select id="jump-day" aria-label="이동할 날짜"></select>
+      <button type="button" id="jump-day" class="dj-btn" aria-label="이동할 날짜" aria-haspopup="listbox" aria-expanded="false" aria-controls="jump-list"></button>
+      <ul id="jump-list" class="dj-list" role="listbox" aria-label="이동할 날짜" hidden></ul>
       <button type="button" id="jump-go">이동</button>
       <button type="button" id="jump-new">처음부터</button>
     </div>
   </div>
+  <details id="sound-box">
+    <summary class="label">소리</summary>
+    <div class="sound-row">
+      <button type="button" id="h-bgm" aria-pressed="true">배경음</button>
+      <button type="button" id="h-sfx" aria-pressed="true">효과음</button>
+    </div>
+  </details>
   <!-- 시간대와 렌더 레이어는 평소엔 접어 두는 화면 설정 안으로 -->
   <details id="layers-box">
     <summary class="label">화면 설정</summary>
@@ -728,7 +771,7 @@
 </section>
 
 <section class="mail" id="mail" hidden role="dialog" aria-label="사내 메일">
-  <header><b>사내 메일 · 받은편지함</b><button type="button" id="mail-close">닫기 (Esc)</button></header>
+  <header><b id="mail-title">사내 메일 · 받은편지함</b><button type="button" id="mail-close">닫기 (Esc)</button></header>
   <div class="mail-body"><ul id="mail-list"></ul><article id="mail-read"></article></div>
 </section>
 
@@ -983,7 +1026,7 @@ const posterTex = [
 const plateTex = canvasTex(192, 64, (g) => {
   g.fillStyle = '#2e6fb5'; g.fillRect(0, 0, 192, 64);
   g.fillStyle = '#ffffff'; g.font = '600 26px "IBM Plex Sans KR", "Malgun Gothic", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('신입 사원', 96, 34);
+  g.fillText('이사원', 96, 34);
 });
 // alpha masks: drawn white-on-opaque-black so the green channel carries the falloff
 const blobRoundTex = canvasTex(64, 64, (g) => {
@@ -2074,7 +2117,7 @@ const PRESETS = {
   overcast: { bg: '#dfe3e3', fog: [22, 75], hemi: ['#f4f8fb', '#9aa0a0', 1.45], top: 0.9, sun: ['#e9f0ff', 0.6], env: 0.8, win: ['#e6eef2', 1.1], lamp: 1.45, screen: 1.0, exposure: 1.0 },
   night: { bg: '#1c2230', fog: [18, 70], hemi: ['#dfe6f0', '#3a3d48', 0.75], top: 0.95, sun: ['#9fb4ff', 0.25], env: 0.4, win: ['#3a4f78', 0.45], lamp: 1.7, screen: 1.4, exposure: 1.0 },
 };
-let envOn = true, envLevel = 0.75;
+let envOn = true, envLevel = 0.75; // 룸 환경광은 기본으로 켜 둬요
 function applyPreset(name) {
   const p = PRESETS[name];
   scene.background.set(p.bg); fog.color.set(p.bg); fog.near = p.fog[0]; fog.far = p.fog[1];
@@ -2244,25 +2287,25 @@ const manwon = (n) => (n < 0 ? '−' : '') + (Math.abs(n) >= 10000 ? Math.round(
 const WD = ['월', '화', '수', '목', '금'];
 const DAYS = [
   { label: '1일차', kind: '3d', quests: 'first', title: '첫 출근', desc: '인사부터 퇴근까지, 신입의 첫날이에요.' },
-  { label: '2일차', kind: '3d', title: '이메일 매너', desc: '첫 주간 보고 메일을 써야 해요. 제목부터 신경 쓰이네요.', card: { id: 'mailTitle', at: 'desk', time: '09:30', title: '첫 주간 보고 메일 보내기', hint: '자리에 앉아서 E' } },
+  { label: '2일차', kind: '3d', title: '이메일 매너', desc: '첫 주간 보고 메일을 써야 해요. 오후엔 프로젝트 A 킥오프 회의도 있어요.', card: { id: 'mailTitle', at: 'desk', time: '09:30', title: '첫 주간 보고 메일 보내기', hint: '자리에 앉아서 E' }, work: [['projKick']] },
   { label: '3일차', kind: 'card', title: '재택근무', desc: '집에서 일하는 날. 메신저 초록불을 지켜야 해요.', cards: ['homeGreen', 'homeCall', 'homeOff'] },
   { label: '4일차', kind: 'card', title: '지방 출장 · 의전 편', desc: '팀장님을 모시고 지방 거래처로 가요. 운전은 내 몫이에요.', cards: ['tripSeat', 'tripRest', 'tripCard', 'tripDeal', 'tripLunch', 'tripBack'] },
-  { label: '5일차', kind: '3d', evening: true, title: '금요일', desc: '출장 결과를 보고하고, 저녁엔 주말 계획을 세워요.', card: { id: 'tripReport', at: 'desk', time: '09:30', title: '출장 결과 보고하기', hint: '자리에 앉아서 E' } },
+  { label: '5일차', kind: '3d', evening: true, title: '금요일', desc: '출장 결과를 보고하고, 저녁엔 주말 계획을 세워요.', card: { id: 'tripReport', at: 'desk', time: '09:30', title: '출장 결과 보고하기', hint: '자리에 앉아서 E' }, work: [['competitor']] },
   { label: '주말', kind: 'card', weekend: true, title: '워크숍 · 체육행사', desc: '팀 단합대회 날이에요. 장기자랑, 족구, 레크리에이션.', cards: ['wsTalent', 'wsSoccer', 'wsRoll'] },
-  { label: '6일차', kind: '3d', title: '첫 보고', desc: '처음으로 직접 보고하는 날. 발표 10분 전이 제일 무서워요.', card: { id: 'typo', at: 'table', time: '09:30', title: '첫 보고 · 발표 자료 최종 확인', hint: '회의실 테이블에서 E' } },
-  { label: '7일차', kind: '3d', title: '메신저 오발송', desc: '평범한 하루… 였어야 했는데.', pop: 'msgWrong' },
-  { label: '8일차', kind: '3d', title: '업무 우선순위', desc: '두 사람이 같은 시간에 서로 다른 일을 시켜요.', pop: 'priority' },
-  { label: '9일차', kind: '3d', evening: true, title: '반복 업무', desc: '이번 주 회식이 있대요. 저녁 계획도 세워 봐요.' },
+  { label: '6일차', kind: '3d', title: '첫 보고', desc: '처음으로 직접 보고하는 날. 발표 10분 전이 제일 무서워요.', card: { id: 'typo', at: 'table', time: '09:30', title: '첫 보고 · 발표 자료 최종 확인', hint: '회의실 테이블에서 E' }, work: [['brainstorm']] },
+  { label: '7일차', kind: 'card', title: '광고주 미팅', desc: '광고주가 처음으로 회사에 와요. 메신저도 조심해야 하는 날.', cards: ['clientGreet', 'clientMeet', 'msgWrong'] },
+  { label: '8일차', kind: '3d', title: '업무 우선순위', desc: '두 사람이 같은 시간에 서로 다른 일을 시켜요. 어제 미팅 후속 메일도 남았어요.', pop: 'priority', work: [['clientFollow']] },
+  { label: '9일차', kind: '3d', evening: true, title: '프로젝트 A 중간 점검', desc: '조사한 걸 팀 앞에서 공유해요. 막내라서 내일 회식 장소도 잡아야 해요.', work: [['projMid'], ['dinVenue']] },
   { label: '10일차', kind: 'card', title: '팀 회식', desc: '자리 잡기, 건배사, 그리고 2차.', cards: ['dinSeat', 'toast', 'dinSecond'] },
-  { label: '11일차', kind: '3d', title: '반복 업무', desc: '이제 사무실 길은 눈 감고도 다녀요.' },
-  { label: '12일차', kind: '3d', title: '반복 업무', desc: '엘리베이터 문이 닫히기 직전, 누가 탔어요.', startCard: 'elevator' },
-  { label: '13일차', kind: '3d', title: '반복 업무', desc: '익숙해질수록 실수가 숨어들어요.' },
-  { label: '14일차', kind: '3d', title: '동명이인 메신저', desc: '같은 이름이 메신저에 두 명 떠요.', pop: 'sameName' },
-  { label: '15일차', kind: '3d', evening: true, title: '반복 업무', desc: '마지막 저녁 스케줄이에요.' },
-  { label: '16일차', kind: '3d', title: '수습 평가 준비', desc: '수습 평가가 다가와요. 오늘 하루도 기록에 남아요.', pop: 'random' },
-  { label: '17일차', kind: '3d', title: '수습 평가 준비', desc: '김 팀장님 메모장이 점점 두꺼워져요.', pop: 'random' },
-  { label: '18일차', kind: '3d', title: '수습 평가 준비', desc: '박 대리가 처음으로 먼저 말을 걸었어요.', pop: 'random' },
-  { label: '19일차', kind: '3d', title: '수습 평가 준비', desc: '내일은 월급날. 오늘만 버티면 돼요.', pop: 'random' },
+  { label: '11일차', kind: '3d', title: 'SNS 이벤트', desc: '오후 2시에 이벤트 게시물이 올라가요. 숫자 하나가 수상해요.', work: [['snsCheck']] },
+  { label: '12일차', kind: 'card', title: '디자인 시안', desc: '엘리베이터 문이 닫히기 직전, 누가 탔어요. 오후엔 시안 피드백.', cards: ['elevator', 'designFeedback', 'designRevise'] },
+  { label: '13일차', kind: '3d', title: '품의서', desc: '촬영 소품을 사야 해요. 회사 돈은 어떻게 쓰는 거죠?', work: [['budgetAsk']] },
+  { label: '14일차', kind: 'card', title: '동명이인 메신저', desc: '같은 이름이 메신저에 두 명 떠요. 주간 보고도 해야 해요.', cards: ['sameName', 'weeklyReport'] },
+  { label: '15일차', kind: '3d', evening: true, title: '발표 리허설', desc: '내일 광고주 앞 발표를 미리 해 봐요. 마지막 저녁 스케줄도 있어요.', work: [['projFinal']] },
+  { label: '16일차', kind: 'card', title: '최종 시안 보고', desc: '광고주에게 최종 시안을 보여 주는 날. 오늘 하루도 수습 기록에 남아요.', cards: ['clientFinal', 'clientGift'] },
+  { label: '17일차', kind: '3d', title: '인턴 첫 출근', desc: '오늘부터 인턴이 와요. 3주 전의 나처럼 두리번거리네요.', pop: 'random', work: [['intern']] },
+  { label: '18일차', kind: 'card', title: '런칭 결과 보고', desc: '프로젝트 A가 오픈한 지 일주일. 숫자가 나왔어요.', cards: ['launch', 'retro'] },
+  { label: '19일차', kind: '3d', title: '자기평가서', desc: '내일은 월급날, 다음 주는 수습 평가. 오늘만 버티면 돼요.', pop: 'random', work: [['selfReview']] },
   { label: '20일차', kind: 'card', title: '첫 월급날', desc: '명세서 해독, 통장 쪼개기, 그리고 첫 월급 쓰기.', cards: ['payQuiz', 'paySplit', 'payFlex'], later: '20일 리포트 (5단계)' },
 ];
 // weekday for each entry: weekdays cycle 월~금, the weekend entry is 토
@@ -2295,8 +2338,7 @@ const FIRST_DAY = [
   { id: 'sit', title: '내 자리 찾아 앉기', hint: '앞줄 가운데, 이름표가 붙은 자리', time: '09:05', target: () => MINE, h: 1.5 },
   { id: 'mail', title: '컴퓨터로 메일 확인하기', hint: '자리에 앉아서 E', time: '09:15', target: () => MINE, h: 1.5 },
   { id: 'excel', title: '예산표 수식 오류 찾기', hint: '자리에 앉아서 E', time: '09:30', target: () => MINE, h: 1.5 },
-  { id: 'print', title: '회의 자료 5부 출력하기', hint: '출입문 옆 복합기', time: '10:20', target: () => POS.copier, h: 1.7 },
-  { id: 'deliver', title: '회의 자료 놓고 회의실 세팅하기', hint: '회의실 테이블에서 E · 불, 온도, 화면', time: '10:50', target: () => POS.table, h: 1.4 },
+  { id: 'deliver', title: '주간 회의 회의실 세팅하기', hint: '회의실 테이블에서 E · 불, 온도, 화면 공유', time: '10:40', target: () => POS.table, h: 1.4 },
   { id: 'minutes', title: '주간 회의 회의록 받아 적기', hint: '회의실 테이블에서 E · 결정, 담당, 마감만 적어요', time: '11:00', target: () => POS.table, h: 1.4 },
   { id: 'reply', title: '점심 전에 메일 답장 3통', hint: '자리에 앉아서 E', time: '11:40', target: () => MINE, h: 1.5 },
   { id: 'phone', title: '자리 전화 받기', hint: '내 자리 전화가 울려요 · 앉아서 E', time: '13:10', target: () => MINE, h: 1.5 },
@@ -2307,20 +2349,29 @@ const FIRST_DAY = [
 ];
 // ordinary office days: sit, read mail, then 3 random work blocks (fixed per day so a reload gives the same list), report, leave
 const QDEF = Object.fromEntries(FIRST_DAY.map((q) => [q.id, q]));
-const BLOCKS = [['excel'], ['reply'], ['phone'], ['print', 'deliver'], ['minutes'], ['parcel'], ['meeting']];
-const BLOCK_TITLES = { excel: '예산표 수식 오류 찾기', reply: '메일 답장 3통', minutes: '회의록 받아 적기', meeting: '팀 회의 시간 잡기', deliver: '회의 자료 놓고 회의실 세팅하기' };
+const BLOCKS = [['excel'], ['reply'], ['phone'], ['deliver'], ['minutes'], ['parcel'], ['meeting']];
+const BLOCK_TITLES = { excel: '예산표 수식 오류 찾기', reply: '메일 답장 3통', minutes: '회의록 받아 적기', meeting: '팀 회의 시간 잡기', deliver: '회의실 세팅하기' };
+// day-specific work (DAYS[].work): decision-card tasks done somewhere in the office
+const AT_TARGET = { desk: () => MINE, table: () => POS.table, board: () => POS.board, door: () => POS.door, kim: () => kim.root.position };
+const AT_NAME = { desk: '내 자리', table: '회의실', board: '화이트보드', door: '출입문', kim: '김 팀장' };
+const AT_H = { desk: 1.5, table: 1.4, board: 2.2, door: 2.3, kim: 2.1 };
+const AT_FREE = ['board', 'door', 'kim']; // spots without their own quest hook (desk and table have one)
+function workQuest(id) { const w = WORK[id]; return { id: 'card:' + id, card: id, cards: w.cards, at: w.at, title: w.title, hint: w.hint, mail: w.mail, target: AT_TARGET[w.at], h: AT_H[w.at] }; }
 function routineQuests(dayIdx) {
   const rnd = mulberry32(20261119 + dayIdx * 7919);
+  const work = ((DAYS[dayIdx] && DAYS[dayIdx].work) || []).map((g) => g.map(workQuest));
   const pool = BLOCKS.map((b) => b), picks = [];
-  while (picks.length < 3) picks.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+  while (picks.length < (work.length ? 2 : 3)) picks.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
   // keep a natural order through the day (the morning blocks first, the courier and the whiteboard later)
   const order = BLOCKS.map((b) => b[0]);
   picks.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
-  const ids = ['sit', 'mail', ...picks.flat(), 'report', 'leave'];
-  const times = ['09:00', '09:10'], slots = ['09:40', '10:40', '11:30', '13:30', '14:30', '15:20', '16:00'];
-  picks.flat().forEach((_, k) => times.push(slots[Math.round(k * (slots.length - 1) / Math.max(1, picks.flat().length - 1))]));
-  times.push('17:00', '18:00');
-  return ids.map((id, k) => ({ ...QDEF[id], title: BLOCK_TITLES[id] || QDEF[id].title, time: times[k] }));
+  const classic = (id) => ({ ...QDEF[id], title: BLOCK_TITLES[id] || QDEF[id].title });
+  // classic, new work, classic, ... so the day's own task lands mid-morning or after lunch
+  const mid = [];
+  for (let k = 0; k < Math.max(picks.length, work.length); k++) { if (picks[k]) mid.push(...picks[k].map(classic)); if (work[k]) mid.push(...work[k]); }
+  const slots = ['09:40', '10:40', '11:30', '13:30', '14:30', '15:20', '16:00'];
+  const timed = mid.map((q, k) => ({ ...q, time: slots[Math.round(k * (slots.length - 1) / Math.max(1, mid.length - 1))] }));
+  return [{ ...QDEF.sit, time: '09:00' }, { ...QDEF.mail, time: '09:10' }, ...timed, { ...QDEF.report, time: '17:00' }, { ...QDEF.leave, time: '18:00' }];
 }
 let MAIN = FIRST_DAY;
 const cur = () => (MAIN[S.step] ? MAIN[S.step].id : null);
@@ -2346,7 +2397,7 @@ function renderQuest() {
   $('q-steps').replaceChildren(...MAIN.map((x, k) => { const li = document.createElement('li'); li.textContent = x.title; li.className = k < S.step ? 'done' : k === S.step ? 'now' : ''; return li; }));
   const side = [];
   const row = (label, state) => { const d = document.createElement('div'); const s = document.createElement('span'); s.textContent = label; const em = document.createElement('em'); em.textContent = state === 'done' ? '해결' : '진행 중'; if (state === 'done') em.className = 'ok'; d.append(s, em); return d; };
-  if (S.side.water !== 'none') side.push(row('이 사원에게 물 갖다주기', S.side.water));
+  if (S.side.water !== 'none') side.push(row('정 사원에게 물 갖다주기', S.side.water));
   if (S.side.card !== 'none') side.push(row('최 과장 사원증 찾아주기', S.side.card));
   $('q-side').replaceChildren(...side);
   $('q-hand').textContent = S.hand ? (S.hand === 'card' && S.side.card === 'active' ? '최 과장 사원증' : HAND_NAMES[S.hand]) : '없음';
@@ -2387,10 +2438,10 @@ function progress(text, secs, done, snd = null) { if (snd) AU.play(snd); S.busy 
 
 // dialogue
 const dlg = { open: false, steps: [], i: 0, onEnd: null };
-const SPEAKER = { '김 팀장': '#2f5d9e', '박 대리': '#d9663a', '이 사원': '#2f8a57', '최 과장': '#7a5cc0', '택배 기사님': '#3d6b4f', '화이트보드': '#5b6676', '커피 머신': '#6b4a35', '부서장': '#4a3a6b', '화장실 칸': '#4f7fa6', '윤 대리': '#e8622c', '우 대리': '#b0563a', '판교어 번역': '#5b6676', '나 (속마음)': '#3f7de0' };
+const SPEAKER = { '김 팀장': '#2f5d9e', '박 대리': '#d9663a', '정 사원': '#2f8a57', '최 과장': '#7a5cc0', '택배 기사님': '#3d6b4f', '화이트보드': '#5b6676', '커피 머신': '#6b4a35', '부서장': '#4a3a6b', '화장실 칸': '#4f7fa6', '윤 대리': '#e8622c', '우 대리': '#b0563a', '판교어 번역': '#5b6676', '나 (속마음)': '#3f7de0' };
 function talk(steps, onEnd = null) { dlg.open = true; dlg.steps = steps; dlg.i = 0; dlg.onEnd = onEnd; $('dialog').hidden = false; showLine(); }
 // bust portraits in the dialogue box; the expression follows each line
-const NAME_ID = { '김 팀장': 'kim', '박 대리': 'park', '이 사원': 'lee', '최 과장': 'choi', '부서장': 'boss', '윤 대리': 'jay', '우 대리': 'jay' };
+const NAME_ID = { '김 팀장': 'kim', '박 대리': 'park', '정 사원': 'lee', '최 과장': 'choi', '부서장': 'boss', '윤 대리': 'jay', '우 대리': 'jay' };
 const PORTRAIT = {
   kim: { shirt: '#e9edf2', jacket: '#2f3d58', tie: '#8a3a3a', hair: '#6b6762', skin: '#efcfb2', glasses: true },
   park: { shirt: '#f6efe6', jacket: '#d9663a', hair: '#4a2f22', skin: '#f3d6bd', long: true, bangs: true, headphones: true },
@@ -2481,9 +2532,9 @@ function closeDialog() { dlg.open = false; $('dialog').hidden = true; }
 $('dialog').addEventListener('click', advance);
 const faceTo = (p) => { const r = p.root.position; p.root.rotation.y = Math.atan2(P.x - r.x, P.z - r.z); };
 
-const CHAT = ['오늘 점심 뭐 먹지… 고민이 제일 길어요.', '복합기 컬러 출력, 시설팀이 매달 센대요.', '신입이에요? 잘 부탁해요!', '정수기 물이 유난히 차가워요, 오늘.', '이번 주 금요일에 팀 회식 있대요.', '창가 자리는 오후에 햇빛이 장난 아니에요.'];
+const CHAT = ['오늘 점심 뭐 먹지… 고민이 제일 길어요.', '요즘 회의는 종이 없이 화면으로만 해요. 편하죠.', '신입이에요? 잘 부탁해요!', '정수기 물이 유난히 차가워요, 오늘.', '이번 주 금요일에 팀 회식 있대요.', '창가 자리는 오후에 햇빛이 장난 아니에요.'];
 // 김 팀장: picks things apart point by point · 박 대리: great at work, leaves at 6 sharp, likes to be left alone
-// 이 사원: always nervous, tries too hard and makes it worse · 최 과장: well-meaning but oblivious
+// 정 사원: always nervous, tries too hard and makes it worse · 최 과장: well-meaning but oblivious
 function talkKim() {
   faceTo(kim);
   if (!offerGift('kim', talkKimMain)) talkKimMain();
@@ -2503,8 +2554,7 @@ function talkKimMain() {
     sit: '앞줄 가운데, 파란 이름표. 의자 높이부터 맞추고 앉아요. 허리 망가져요.',
     mail: '메일은 세 가지부터 봐요. 제목, 보낸 사람, 첨부.',
     excel: '예산표는 합계만 보지 말고 단위랑 소수점도 봐요. 원이랑 천 원 섞인 거, 그게 제일 흔한 실수예요.',
-    print: '출력 전에 세 가지 확인. 양면인지, 몇 부인지, 스테이플은 왼쪽 위인지.',
-    deliver: '자료는 의자마다 한 부씩이 아니라 테이블 가운데에 가지런히. 모서리 맞춰서요.',
+    deliver: '회의 자료는 출력 안 해요. 공유 폴더 파일을 화면에 띄워 두고, 노트북 연결은 회의 시작 전에 한 번 테스트해요.',
     minutes: '회의록은 결정, 담당, 마감. 그리고 날짜는 요일 말고 숫자로 써요.',
     reply: '답장은 짧게. 대신 묻는 말에 정확히. 첨부는 두 번 확인. 세 번이면 더 좋고요.',
     phone: '전화는 소속, 이름, 용건 순서예요. 메모는 꼭 복창하고.',
@@ -2550,8 +2600,7 @@ function talkParkMain() {
   ], () => { setHand(null); addAff('park', 5); complete('parcel'); });
   const line = c === 'greet' || c === 'sit' || c === 'mail' ? '(헤드폰을 한쪽만 벗으며) 박 대리예요. 할 일은 메일에 다 적어 놨어요. 순서대로 하면 돼요.'
     : c === 'excel' ? '합계 숫자만 보지 말고 F2 눌러서 수식부터 봐요. 저 같으면 10분이면 해요. 신입은 20분 줄게요.'
-    : c === 'print' ? '복합기는 출입문 옆. 출력 전에 세 가지 확인해요. 양면인지, 몇 부인지, 스테이플은 왼쪽 위인지.'
-    : c === 'deliver' ? '회의실은 10분 전에 세팅 끝내요. 불, 온도, 화면. 화면은 Win+P에서 복제.'
+    : c === 'deliver' ? '회의실은 10분 전에 세팅 끝내요. 불, 온도, 화면. 자료는 출력 말고 화면으로 띄워요. Win+P에서 복제.'
     : c === 'minutes' ? '회의록 부탁해요. 저는 회의 때 말 안 하고 듣기만 하는 편이라, 제 말은 다 중요한 거예요.'
     : c === 'reply' ? '메일 세 통. 답장은 한 통에 3분 넘기지 마요.'
     : c === 'phone' ? '전화 울려요. 제 거면 메모만 남겨 줘요. 통화는… 별로 안 좋아해서요.'
@@ -2565,15 +2614,15 @@ function talkLee() {
 }
 function talkLeeMain() {
   const w = S.side.water, c = cur();
-  if (w === 'none') return talk([{ who: '이 사원', text: '저, 저기… 혹시 정수기 가는 길이면 물 한 잔만 부탁해도 될까요? 엑셀이 안 끝나서요. 아, 아니에요! 제가 갈게요! …아니 근데 지금 일어나면 파일이 날아갈 것 같아서…', choices: [
-    { label: '갖다줄게요', then: () => { S.side.water = 'active'; toast('새 부탁: 이 사원에게 물 갖다주기'); renderQuest(); } },
+  if (w === 'none') return talk([{ who: '정 사원', text: '저, 저기… 혹시 정수기 가는 길이면 물 한 잔만 부탁해도 될까요? 엑셀이 안 끝나서요. 아, 아니에요! 제가 갈게요! …아니 근데 지금 일어나면 파일이 날아갈 것 같아서…', choices: [
+    { label: '갖다줄게요', then: () => { S.side.water = 'active'; toast('새 부탁: 정 사원에게 물 갖다주기'); renderQuest(); } },
     { label: '지금은 좀 바빠요', then: () => addAff('lee', -5) },
   ] }]);
   if (w === 'active' && S.hand === 'cup') return talk([
-    { who: '이 사원', text: '와, 진짜 고마워요! (벌컥벌컥) 앗, 앗! 키보드에 쏟았어요…' },
-    { who: '이 사원', text: '괜, 괜찮아요! 원래 이 키보드 좀 끈적했어요. 엔터만 안 눌리면 돼요. …엔터가 안 눌리네요.' },
+    { who: '정 사원', text: '와, 진짜 고마워요! (벌컥벌컥) 앗, 앗! 키보드에 쏟았어요…' },
+    { who: '정 사원', text: '괜, 괜찮아요! 원래 이 키보드 좀 끈적했어요. 엔터만 안 눌리면 돼요. …엔터가 안 눌리네요.' },
   ], () => { setHand(null); S.side.water = 'done'; ding(); toast('부탁 해결: 물 갖다주기 (키보드는… 해결 못 했어요)'); addAff('lee', 20); });
-  if (w === 'active') return talk([{ who: '이 사원', text: '정수기는 탕비실 안에 있어요! 회의실 오른쪽… 아, 왼쪽인가? 아니에요 오른쪽 맞아요! 아마도요!' }]);
+  if (w === 'active') return talk([{ who: '정 사원', text: '정수기는 탕비실 안에 있어요! 회의실 오른쪽… 아, 왼쪽인가? 아니에요 오른쪽 맞아요! 아마도요!' }]);
   if (jayAside('lee', ['아까 그 TF 대리님 엄청 멋있지 않아요? 저도 판교어 연습 중이에요!', '"팀장님, 이 건은 제가 에스컬레이터 태워 드릴게요!" …이거 맞아요? 아니에요?'])) return;
   const step = {
     excel: '저도 예산표 했는데요, 합계 고치다가 수식을 전부 지워 버렸어요. 지금 손으로 다시 더하는 중이에요…',
@@ -2583,7 +2632,7 @@ function talkLeeMain() {
     meeting: '회의 시간이요? 저 다 돼요! 다 돼요! …아 목요일은 치과네요. 아니 괜찮아요, 미룰게요!',
     leave: '저는 내일 보고서 미리 보려고 남을게요… 사실 오늘 거 아직 다 못 했어요.',
   }[c];
-  if (step) return talk([{ who: '이 사원', text: step }], () => chatBonus('lee'));
+  if (step) return talk([{ who: '정 사원', text: step }], () => chatBonus('lee'));
   chat('lee');
 }
 function talkChoi() {
@@ -2605,7 +2654,6 @@ function talkChoiMain() {
     ] },
   ]);
   const step = {
-    print: '출력해요? 컬러는 꼭 필요할 때만요. 시설팀이 매달 세요.',
     deliver: '회의실 TV? 나는 3년째 입력 소스 헷갈려요, 하하.',
     parcel: S.hand === 'parcel' ? '오, 택배? 무거워 보이네요. 힘내요! (그냥 지나간다)' : '택배 기사님 오셨던데? 누구 거지. 나는 아닐 거예요, 아마.',
     phone: '어디서 전화 울리는데… 우리 층 맞나? 신입 자리 같은데. 아 신입 자리구나.',
@@ -2688,7 +2736,7 @@ const WOO_EPS = {
     ],
     whisper: { place: '복합기 앞', a: 'park', b: 'lee',
       lines: [['park', '(작게) 아침부터 차 얘기 들었죠? 저는 3년째 들어요. 매일 색만 바뀌어요.'], ['lee', '(작게) 근데 저는 우 대리님 편해요! 앞에서 다 말해 주니까 뒤에서 할 말이 없잖아요.']],
-      sideA: '박 대리님 말이 맞아요. 좀 피곤하죠', sideB: '이 사원 말도 일리 있어요' },
+      sideA: '박 대리님 말이 맞아요. 좀 피곤하죠', sideB: '정 사원 말도 일리 있어요' },
   },
   ep2: {
     title: '아무도 안 물어본 가방', time: '09시대 · 커피 머신 앞',
@@ -2705,7 +2753,7 @@ const WOO_EPS = {
     after: '잠시 후, 내 책상 위에 우산 하나와 포스트잇 한 장. "오후에 비 온대요. 가방 젖지 마요. -우"',
     whisper: { place: '정수기 옆', a: 'choi', b: 'lee',
       lines: [['choi', '(작게) 가방 얘기 들었어요? 나한테는 작년에 셔츠 얘기를 했거든. 15년 다니면서 셔츠 지적은 처음이었어요, 하하.'], ['lee', '(작게) 그래도 우산 주잖아요! 우 대리님은 말은 그래도 손은 따뜻해요!']],
-      sideA: '최 과장님 서운하셨겠어요', sideB: '이 사원 말처럼 챙겨 주시긴 하네요' },
+      sideA: '최 과장님 서운하셨겠어요', sideB: '정 사원 말처럼 챙겨 주시긴 하네요' },
   },
   ep3: {
     title: '오늘은 제가 모실게요', time: '12:00 · 점심',
@@ -2739,7 +2787,7 @@ const WOO_EPS = {
     ],
     whisper: { place: '퇴근 직전 · 복합기 옆', a: 'lee', b: 'choi',
       lines: [['lee', '(작게) 우 대리님 마카롱 또 사 오셨어요! 저 그거 세 개 먹었어요.'], ['choi', '(작게) 마카롱 하나에 강의 하나예요. 나는 15년 동안 다 따라 먹었지만, 하하.']],
-      sideA: '이 사원 말대로 마카롱은 진심이네요', sideB: '최 과장님 말이 딱이네요' },
+      sideA: '정 사원 말대로 마카롱은 진심이네요', sideB: '최 과장님 말이 딱이네요' },
   },
 };
 const wooFirst = () => WOO && today().quests === 'first';
@@ -2749,7 +2797,7 @@ const wooSeen = () => Object.keys(S.woo.seen).length;
 function wooDue() {
   if (!wooFirst() || S.ended) return null;
   const W = S.woo;
-  if (!W.seen.ep2 && W.seen.ep1 && S.step > qIdx('greet') && S.step <= qIdx('print')) return 'ep2';
+  if (!W.seen.ep2 && W.seen.ep1 && S.step > qIdx('greet') && S.step <= qIdx('deliver')) return 'ep2';
   if (!W.seen.ep4 && S.step > qIdx('meeting') && S.step <= qIdx('leave')) return 'ep4';
   return null;
 }
@@ -2851,7 +2899,7 @@ function wooEnding() {
   AU.play('level');
   talk([
     { who: '나 (속마음)', text: '(퇴근길의 선물 · 출입문 앞. 우 대리가 쇼핑백을 잔뜩 들고 서 있다.)' },
-    { who: '우 대리', text: '신입 씨, 잠깐만요. 오늘 다들 고생했잖아요. 김 팀장님은 허리 쿠션, 박 대리님은 키 큰 사람용 목베개, 이 사원은 키보드 덮개, 최 과장님은… 셔츠요. 3종 세트 말고.' },
+    { who: '우 대리', text: '신입 씨, 잠깐만요. 오늘 다들 고생했잖아요. 김 팀장님은 허리 쿠션, 박 대리님은 키 큰 사람용 목베개, 정 사원은 키보드 덮개, 최 과장님은… 셔츠요. 3종 세트 말고.' },
     { who: '우 대리', text: '그리고 이건 신입 씨 거. 따뜻한 라떼예요. 오트로.' },
     { who: '우 대리', text: '저 1년 차 때 점심을 혼자 먹었어요. 말투 때문에요. 그래서 말로 먼저 다가가는 건 아직 서툴러요. 커피는 실수가 없잖아요.' },
     { who: '우 대리', text: '아 기분 나쁘라고 한 말은 아니고요. …내일 봐요.' },
@@ -2886,11 +2934,7 @@ function sitDown() {
 }
 function standUp() { S.seated = false; P.x = SEAT.standX; P.z = SEAT.standZ; P.face = 0; cam.goal = 12; }
 function useCopier() {
-  if (cur() === 'print') {
-    if (S.hand) return toast('손이 가득 찼어요. 들고 있는 것부터 해결해요.');
-    return progress('출력 중… 5부', 1.6, () => { setHand('papers'); complete('print'); toast('회의 자료 5부를 들었어요. 회의실로 가요.'); }, 'print');
-  }
-  toast(S.step > MAIN.findIndex((m) => m.id === 'print') ? '자료는 이미 출력했어요.' : '지금은 출력할 게 없어요.');
+  toast('회의 자료는 출력하지 않고 회의실 화면으로 띄워요. 지금은 출력할 게 없어요.');
 }
 function usePurifier() {
   if (S.hand === 'cup') {
@@ -2903,7 +2947,7 @@ function usePurifier() {
 }
 function useTable() {
   if (curQ() && curQ().at === 'table') { if (S.hand) return toast('손에 든 것부터 내려놓고 와요.'); return openQuestCard(); }
-  if (cur() === 'deliver') { if (S.hand !== 'papers') return toast('출력한 자료부터 가져와요.'); setHand(null); tablePapers.visible = true; startWork('room'); }
+  if (cur() === 'deliver') { if (S.hand) return toast('손에 든 것부터 내려놓고 와요.'); startWork('room'); }
   else if (cur() === 'minutes') {
     if (S.hand) return toast('손에 든 것부터 내려놓고 와요.');
     if (S.roomAC && !S.acSaid) { S.acSaid = true; return talk([{ who: '김 팀장', text: '…누가 에어컨 켰어요? 12월이에요. 일단 끄고 시작해요.' }], () => startWork('minutes')); }
@@ -2925,7 +2969,7 @@ const ringTone = () => AU.play('ring');
 function useBoard() {
   if (cur() === 'meeting') return startWork('meeting');
   talk([
-    { who: '화이트보드', text: '오늘 일정: 09:00 신입 환영 · 11:00 주간 회의 (자료 5부) · 15:00 보고서 마감' },
+    { who: '화이트보드', text: '오늘 일정: 09:00 신입 환영 · 11:00 주간 회의 (화면 공유) · 15:00 보고서 마감' },
     { who: '화이트보드', text: '구석에 작은 글씨: 금요일 팀 회식. 메뉴는 아직 비밀.' },
   ]);
 }
@@ -2967,7 +3011,7 @@ function endDay() {
   const pts = [
     `하나, 업무 ${quality}점. ${quality >= 75 ? '꼼꼼했어요. 다만 끝나고 한 번 더 훑어봐요.' : '끝내기 전에 한 번만 더 확인해요.'}`,
     `둘, 관계 ${relation}점. ${relation >= 60 ? '팀에 잘 녹아들었어요. 박 대리 헤드폰은 존중하고요.' : '인사부터 먼저. 최 과장한텐 이름 두 번 말해 줘요.'}`,
-    `셋, 컨디션 ${condition}점. ${condition >= 60 ? '체력 관리 좋아요.' : '커피 말고 물도 마셔요. 이 사원 키보드에 쏟지는 말고.'}`,
+    `셋, 컨디션 ${condition}점. ${condition >= 60 ? '체력 관리 좋아요.' : '커피 말고 물도 마셔요. 정 사원 키보드에 쏟지는 말고.'}`,
   ];
   $('end-sum').textContent = `김 팀장: "${say} ${pts.join(' ')}"` + (first ? ` 동료 부탁 ${done}/2개 해결.` : '');
   wooVerdict();
@@ -3201,10 +3245,15 @@ Object.assign(CARDS, {
       { t: '정리하는 윤 대리 사진을 찍어 단톡방에 올린다', e: { wit: 2, sense: -3 }, say: '사진 찍을 시간에 한 봉지만 들어 주지…', p: 8 }] },
   // 10일차 회식
   dinSeat: { scene: 'dinner', tag: '10일차 · 팀 회식 · 자리 잡기', q: '회식 식당 도착. 부서장님도 오신다고 한다. 어디에 앉을까?', who: 'kim',
+    pre: (F) => F.booked === 'none' ? { text: '어제 예약을 미룬 탓에 겨우 회사 앞 식당 홀 구석에 자리를 잡았다. 부서장님이 시계를 보신다.', e: { stress: 6, rep: -3 } }
+      : F.booked === 'hall' ? { text: '홀 자리라 옆 테이블 소리가 크다. 대화가 자꾸 끊긴다.', e: { stress: 3 } }
+      : F.venueBoss === 'ask' || F.venueBoss === 'kim' ? { text: '룸 있는 중식당. 부서장님이 “여기 괜찮네, 누가 잡았어?” 하며 웃으신다.', e: { rep: 3 }, who: 'boss' }
+      : F.venueBoss === 'keep' ? { text: '또 고깃집. 부서장님은 고기를 몇 점 드시다 젓가락을 내려놓으신다.', e: { stress: 2 } }
+      : F.booked ? { text: '예약해 둔 룸에 이름표가 붙어 있다. 팀장님이 고개를 끄덕이신다.', e: { rep: 1 } } : null,
     tip: '회식 자리도 안쪽이 상석이에요. 신입은 입구 쪽에 앉아 주문, 고기 굽기, 수저를 챙기면 자연스럽게 대화에 끼게 돼요.', choices: [
       { t: '입구 쪽에 앉아 주문과 고기 굽기를 맡는다', e: { sense: 4, rep: 2 }, say: '고기 굽는 솜씨가 보고서보다 낫네요.', p: 46 },
       { t: '부서장님 바로 옆에 앉는다', e: { comm: 2, sense: -2, aff: { boss: 2 } }, say: '…부서장님 옆은 최 과장 자리였는데. 뭐, 오늘은 괜찮아요.', p: 12 },
-      { t: '편한 이 사원 옆에 앉는다', e: { comm: 2, mental: 2, aff: { lee: 2 } }, say: '편한 자리에 앉는 것도 나쁘지 않죠.', p: 30 },
+      { t: '편한 정 사원 옆에 앉는다', e: { comm: 2, mental: 2, aff: { lee: 2 } }, say: '편한 자리에 앉는 것도 나쁘지 않죠.', p: 30 },
       { t: '제일 안쪽 빈자리에 먼저 앉는다', e: { sense: -4, mental: 1 }, say: '…거긴 부서장님 자리로 비워 둔 건데.', p: 12 }] },
   dinSecond: { scene: 'dinner', tag: '10일차 · 팀 회식 · 2차', q: '1차가 끝났다. “2차 갈 사람?” 손이 하나둘 올라간다', who: 'kim',
     tip: '2차는 선택이에요. 빠질 땐 몰래 사라지지 말고, 1차가 끝날 때 윗사람께 인사하고 나가면 아무도 서운해하지 않아요.', choices: [
@@ -3225,12 +3274,12 @@ Object.assign(CARDS, {
       { t: '부서장님 일부터 말없이 먼저 한다', e: { sense: 1, work: 1, aff: { boss: 2, kim: -3 } }, say: '…보고서는 왜 아직이죠?', p: 24 },
       { t: '점심을 거르고 둘 다 해낸다', e: { work: 4, mental: -5, stress: 12 }, say: '둘 다 했네요… 근데 얼굴이 하얘요.', p: 21 },
       { t: '먼저 받은 순서대로 한다', e: { work: 2, sense: -2 }, say: '순서도 중요하지만, 마감이 급한 걸 먼저 봐야죠.', p: 8 }] },
-  sameName: { scene: 'phone', tag: '14일차 · 돌발 · 동명이인', q: '메신저에 “이 사원”이 두 명 뜬다. 우리 팀 이 사원에게 보낼 회의 자료를 옆 팀 이 사원에게 보냈다', who: 'park',
+  sameName: { scene: 'phone', tag: '14일차 · 돌발 · 동명이인', q: '메신저에 “정 사원”이 두 명 뜬다. 우리 팀 정 사원에게 보낼 회의 자료를 옆 팀 정 사원에게 보냈다', who: 'park',
     tip: '보내기 전에 받는 사람의 부서를 한 번 더 확인해요. 잘못 보냈다면 삭제 요청과 상사 공유까지 바로 해요.', choices: [
       { t: '“잘못 보냈습니다. 삭제 부탁드립니다” 보내고 우리 팀에 다시 보낸다', e: { sense: 4, work: 2 }, say: '그 자료 대외비였는데, 빨리 수습해서 다행이에요.', p: 50 },
-      { t: '모르는 척 우리 팀 이 사원에게만 다시 보낸다', e: { sense: -3, rep: -2 }, say: '…옆 팀에서 이거 뭐냐고 물어 왔어요.', p: 26 },
+      { t: '모르는 척 우리 팀 정 사원에게만 다시 보낸다', e: { sense: -3, rep: -2 }, say: '…옆 팀에서 이거 뭐냐고 물어 왔어요.', p: 26 },
       { t: '일단 메신저 이름에 부서명부터 붙여 저장한다', e: { work: 2, sense: 1 }, say: '좋은 습관이에요. 근데 잘못 간 자료부터 수습해요!', p: 16 },
-      { t: '“이 사원님 두 분이라 헷갈렸어요ㅠ” 팀 단톡방에 올린다', e: { wit: 2, comm: 1, sense: -2 }, say: '…그래서 그 자료는요?', p: 8 }] },
+      { t: '“정 사원님 두 분이라 헷갈렸어요ㅠ” 팀 단톡방에 올린다', e: { wit: 2, comm: 1, sense: -2 }, say: '…그래서 그 자료는요?', p: 8 }] },
   // 돌발 랜덤 (16~19일차, 날마다 한 장씩 겹치지 않게)
   popWedding: { scene: 'invite', money: true, tag: '돌발 · 경조사', q: '박 대리 결혼 소식! 청첩장을 받았다. 축의금은?', who: 'park',
     tip: '축의금은 관계와 형편에 맞게 내요. 매달 비상금을 조금씩 떼 두면 경조사가 몰려도 생활비가 흔들리지 않아요.', choices: [
@@ -3268,6 +3317,183 @@ function popFor(dayIdx) {
   return POP_ORDER[n % POP_ORDER.length];
 }
 
+// 날마다 다른 업무 (2~19일차, DAYS[].work). 프로젝트 A와 광고주 이야기는 앞날의 선택이 뒷날 카드의 pre로 이어져요.
+const svgPark = (x) => svgPerson(x, '#4f7a6a', '#2a2220', { label: '박 대리' });
+const svgAd = (x) => svgPerson(x, '#7a3b5a', '#2a2220', { label: '광고주' });
+Object.assign(SCENES, {
+  meet: svgRoom(`<rect x="128" y="12" width="112" height="62" rx="4" fill="#ffffff" stroke="#cfd5de"/><text x="184" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#2f4a7c">프로젝트 A</text><g fill="#c3c9d2"><rect x="146" y="44" width="76" height="5" rx="2"/><rect x="146" y="56" width="56" height="5" rx="2"/></g>${svgMe(70, { sweat: 1 })}${svgPark(190)}${svgKim(300)}${svgTable('<rect x="96" y="92" width="30" height="10" rx="1" fill="#ffffff"/>')}`),
+  ad: svgRoom(`<rect x="150" y="12" width="96" height="58" rx="4" fill="#ffffff" stroke="#cfd5de"/><rect x="160" y="22" width="76" height="38" rx="2" fill="#4a5568"/><text x="198" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#cfdc4a">SPRING</text>${svgMe(70, { sweat: 1 })}${svgKim(150)}${svgAd(290)}${svgTable('<rect x="208" y="90" width="24" height="14" rx="2" fill="#ffffff" stroke="#c3c9d2"/><rect x="96" y="92" width="30" height="10" rx="1" fill="#ffffff"/>')}`),
+  lobby: svgRoom(`<rect x="196" y="8" width="118" height="126" fill="#c3cad5"/><line x1="255" y1="8" x2="255" y2="134" stroke="#aeb6c3" stroke-width="2"/><rect x="230" y="16" width="50" height="18" rx="3" fill="#1d2633"/><text x="255" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#cfdc4a">5F ▲</text>${svgMe(90, { sweat: 1 })}${svgAd(255)}`),
+  board: svgRoom(`<rect x="108" y="10" width="176" height="92" rx="4" fill="#ffffff" stroke="#cfd5de" stroke-width="3"/><rect x="126" y="24" width="28" height="26" fill="#f2d24a"/><g fill="#c3c9d2"><rect x="168" y="30" width="60" height="5" rx="2"/><rect x="168" y="42" width="40" height="5" rx="2"/></g><text x="230" y="84" text-anchor="middle" font-size="22" font-weight="800" fill="#c3c9d2">?</text>${svgMe(70, { sweat: 1 })}${svgKim(316)}`),
+  sns: svgRoom(`<rect x="150" y="10" width="68" height="118" rx="10" fill="#1d2633"/><rect x="156" y="20" width="56" height="96" rx="3" fill="#ffffff"/><rect x="162" y="28" width="44" height="36" rx="2" fill="#ffc2b0"/><text x="184" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#d4553a">70%?!</text><g fill="#c3c9d2"><rect x="164" y="96" width="40" height="4" rx="2"/><rect x="164" y="104" width="28" height="4" rx="2"/></g>${svgMe(80, { sweat: 1 })}${svgPark(300)}`),
+  venue: svgRoom(`<rect x="150" y="8" width="72" height="124" rx="10" fill="#1d2633"/><rect x="156" y="18" width="60" height="100" rx="3" fill="#eef3e6"/><path d="M160 42 h52 M160 74 h52 M186 18 v100" stroke="#ffffff" stroke-width="5"/><path d="M186 44 c-7 0 -11 5 -11 10 c0 8 11 18 11 18 s11 -10 11 -18 c0 -5 -4 -10 -11 -10z" fill="#d4553a"/><circle cx="186" cy="54" r="4" fill="#ffffff"/><text x="186" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#f2b632">★★★★☆</text>${svgMe(80, { sweat: 1 })}${svgKim(300)}`),
+  venueBoss: svgRoom(`<rect x="228" y="12" width="124" height="32" rx="10" fill="#ffffff" stroke="#cfd5de" stroke-width="2"/><path d="M300 44 l-8 10 2 -10z" fill="#ffffff" stroke="#cfd5de" stroke-width="2"/><text x="290" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#3a3f4a">또 고깃집이야?</text>${svgMe(60, { sweat: 1 })}${svgKim(170)}${svgBoss(300)}`),
+});
+const WORK = {
+  dinVenue: { at: 'desk', title: '회식 장소 알아보고 예약하기', hint: '자리에 앉아서 E', mail: '내일 팀 회식 장소 알아보고 예약 부탁드립니다. (11명, 부서장님 참석, 룸 필수)', cards: ['venueCheck', 'venueBoss', 'venueBook'] },
+  projKick: { at: 'table', title: '프로젝트 A 킥오프 회의', hint: '회의실 테이블에서 E', mail: '14시 프로젝트 A 킥오프 회의 참석 부탁드립니다. (5층 회의실)' },
+  competitor: { at: 'kim', title: '경쟁사 조사 진행 상황 보고', hint: '김 팀장님께 가서 E', mail: '김 팀장님께 경쟁사 조사 진행 상황 보고 부탁드립니다.' },
+  brainstorm: { at: 'board', title: '카피 아이디어 회의', hint: '화이트보드 앞에서 E', mail: '봄 캠페인 카피 아이디어 회의가 있습니다. 화이트보드 앞으로 모여 주세요.' },
+  clientGreet: { at: 'door', title: '광고주 맞이하기', hint: '출입문으로 마중 나가요', mail: '광고주 방문 예정입니다. 출입문에서 응대 부탁드립니다.' },
+  clientMeet: { at: 'table', title: '광고주 미팅', hint: '회의실 테이블에서 E', mail: '광고주 미팅 시 요청 사항 기록 부탁드립니다.' },
+  clientFollow: { at: 'desk', title: '광고주 미팅 후속 메일 보내기', hint: '자리에 앉아서 E', mail: '어제 광고주 미팅 내용 정리 메일 발송 부탁드립니다. (팀장님, 저 참조)' },
+  projMid: { at: 'table', title: '프로젝트 A 중간 점검 회의', hint: '회의실 테이블에서 E', mail: '프로젝트 A 중간 점검 회의에서 경쟁사 조사 결과 공유 부탁드립니다.' },
+  snsCheck: { at: 'desk', title: 'SNS 이벤트 게시물 검수', hint: '자리에 앉아서 E', mail: '14시 게재 예정인 SNS 이벤트 게시물 사전 검수 부탁드립니다.' },
+  designFeedback: { at: 'desk', title: '디자인팀 시안 피드백 보내기', hint: '자리에 앉아서 E', mail: '디자인팀 배너 1차 시안 피드백 취합 후 전달 부탁드립니다.' },
+  budgetAsk: { at: 'desk', title: '촬영 소품비 품의 올리기', hint: '자리에 앉아서 E', mail: '촬영 소품 구매 건 견적 확인 후 품의 상신 부탁드립니다.' },
+  weeklyReport: { at: 'kim', title: '김 팀장님께 주간 업무 보고', hint: '김 팀장님께 가서 E', mail: '금주 주간 업무 보고는 김 팀장님께 직접 보고 부탁드립니다.' },
+  projFinal: { at: 'table', title: '프로젝트 A 발표 리허설', hint: '회의실 테이블에서 E', mail: '다음 주 광고주 최종 보고 리허설이 있습니다. 발표는 5분 이내로 준비 부탁드립니다.' },
+  clientFinal: { at: 'table', title: '광고주 최종 시안 보고', hint: '회의실 테이블에서 E', mail: '광고주 최종 시안 보고 미팅 진행 부탁드립니다.' },
+  intern: { at: 'door', title: '인턴 안내하기', hint: '출입문 앞에 인턴이 있어요', mail: '금일 인턴 첫 출근입니다. 출입문에서 안내 부탁드립니다.' },
+  launch: { at: 'kim', title: '프로젝트 A 런칭 결과 보고', hint: '김 팀장님께 가서 E', mail: '프로젝트 A 초기 성과가 집계되었습니다. 김 팀장님께 보고 부탁드립니다.' },
+  selfReview: { at: 'desk', title: '수습 자기평가서 쓰기', hint: '자리에 앉아서 E', mail: '수습 자기평가서 제출 기한이 금일입니다. 기한 내 제출 부탁드립니다.' },
+};
+Object.assign(CARDS, {
+  projKick: { scene: 'meet', tag: '업무 · 프로젝트 A 킥오프', q: '봄 신제품 캠페인 “프로젝트 A” 킥오프. 김 팀장님이 묻는다. “경쟁사 광고 조사, 누가 맡을래요?”', who: 'kim',
+    tip: '킥오프 회의에서는 맡을 일, 마감, 확인해 줄 사람 세 가지를 꼭 적어 나와요. 맡겠다고 했으면 언제까지 할지도 같이 말해요.', choices: [
+      { t: '“제가 해 보겠습니다. 이번 주 안에 정리하겠습니다”', e: { work: 3, rep: 4, sense: 2, aff: { kim: 3 } }, set: { projA: 'own' }, say: '좋아요. 마감까지 말해 줘서 고마워요.', next: '다음 상황 → 이 조사는 며칠 뒤 김 팀장님이 다시 물어봐요.', p: 38 },
+      { t: '“박 대리님과 같이 해 봐도 될까요?”', e: { comm: 4, sense: 2, aff: { park: 2 } }, set: { projA: 'pair' }, say: '좋아요, 박 대리가 옆에서 봐 줘요.', p: 31 },
+      { t: '고개만 끄덕이며 회의록만 받아 적는다', e: { work: 1, rep: -2 }, set: { projA: 'quiet' }, say: '…그럼 이건 박 대리가 맡는 걸로 할게요.', p: 22 },
+      { t: '“그 전에 아이디어가 있는데요!” 한참 이야기한다', e: { wit: 3, sense: -3 }, set: { projA: 'idea' }, say: '아이디어는 좋은데, 조사는 누가 하죠?', p: 9 }] },
+  competitor: { scene: 'desk', tag: '업무 · 진행 상황 보고', q: '김 팀장님이 지나가며 묻는다. “경쟁사 봄 광고 조사, 어떻게 돼 가요?”', who: 'kim',
+    pre: (F) => F.projA === 'own' ? { text: '킥오프 때 내가 맡겠다고 한 일이다. 마감이 코앞이다.', e: { stress: 4 } } : F.projA === 'quiet' ? { text: '분명 박 대리가 맡았는데… 팀장님은 나한테 묻는다.', e: { stress: 3 } } : null,
+    tip: '상사가 진행 상황을 물으면 ① 결론 ② 얼마나 했는지 ③ 언제 끝나는지 순서로 30초 안에 답해요. 자세한 건 “정리해서 메일로 드리겠습니다”면 충분해요.', choices: [
+      { t: '“세 곳 다 봤고, 공통점은 제품을 크게 보여 준다는 겁니다. 오늘 6시까지 정리해 드리겠습니다”', e: { work: 4, rep: 5, sense: 3, aff: { kim: 3 } }, say: '딱 듣고 싶은 답이에요.', p: 40 },
+      { t: '경쟁사 광고를 하나씩 처음부터 설명한다', e: { work: 2, sense: -2 }, say: '…걸으면서 듣기엔 좀 길어요. 메일로 줘요.', p: 30 },
+      { t: '“아직 못 했습니다…”', e: { rep: -3, mental: -2 }, say: '언제까지 될까요? 그것만 알려 줘요.', p: 18 },
+      { t: '“팀장님은 어떻게 보세요?” 되묻는다', e: { comm: 2, wit: 1, sense: -1 }, say: '내가 물어본 건데요, 하하.', p: 12 }] },
+  brainstorm: { scene: 'board', tag: '업무 · 아이디어 회의', q: '봄 캠페인 카피 아이디어 회의. 화이트보드에 포스트잇이 하나도 없다. 다들 눈치만 본다', who: 'kim',
+    tip: '아이디어 회의에서는 처음 30분 동안 평가하지 않는 게 규칙이에요. 엉뚱한 것도 좋으니 먼저 붙이고, 남의 아이디어에는 “여기에 더하면…”으로 살을 붙여요.', choices: [
+      { t: '엉뚱해도 첫 포스트잇을 먼저 붙인다', e: { wit: 4, rep: 3, comm: 2 }, say: '좋아요, 물꼬를 텄네요!', p: 36 },
+      { t: '박 대리 아이디어에 “여기에 이걸 더하면…” 살을 붙인다', e: { comm: 4, sense: 3, aff: { park: 3 } }, say: '(박 대리) 오, 그거 좋다. 같이 키워 봐요.', p: 34 },
+      { t: '회의 끝나고 메일로 몰래 아이디어를 보낸다', e: { work: 2, mental: 2 }, say: '이거 회의 때 말하지 그랬어요!', p: 18 },
+      { t: '다른 사람 아이디어마다 안 되는 이유를 말한다', e: { work: 1, comm: -4, rep: -2 }, say: '…일단 다 붙여 보고 고르는 건 나중에 해요.', p: 12 }] },
+  clientGreet: { scene: 'lobby', tag: '업무 · 광고주 맞이', q: '광고주 담당자가 1층에 도착했다는 연락. 회의실까지 모셔 와야 한다', who: 'kim',
+    tip: '손님은 엘리베이터 앞까지 마중 나가고, 걸을 땐 반 걸음 앞에서 길을 안내해요. 음료는 미리 정하지 말고 물이나 커피 중에 고르시게 해요.', choices: [
+      { t: '엘리베이터 앞까지 마중 나가 “오시느라 고생 많으셨습니다” 인사한다', e: { sense: 5, rep: 3, comm: 2 }, set: { greet: 'good' }, say: '(광고주) 친절하시네요. 새로 오신 분인가 봐요?', next: '다음 상황 → 회의실에서 바로 미팅이 시작돼요.', p: 46 },
+      { t: '사무실 입구에서 기다리다 손을 흔든다', e: { sense: -1, comm: 2 }, set: { greet: 'ok' }, say: '(광고주) 아, 여기군요. 조금 헤맸어요.', p: 28 },
+      { t: '메신저로 “5층 마케팅팀으로 올라오세요” 보낸다', e: { sense: -4 }, set: { greet: 'bad' }, say: '(광고주) …5층 어디쯤이죠?', p: 18 },
+      { t: '마중 나가며 커피까지 미리 뽑아 손에 쥐여 드린다', e: { sense: 2, wit: 2 }, set: { greet: 'good' }, say: '(광고주) 어, 제가 커피를 안 마셔서… 마음만 받을게요.', p: 8 }] },
+  clientMeet: { scene: 'ad', tag: '업무 · 광고주 미팅', q: '광고주: “시안이 좀 어둡네요. 로고는 더 크게, 글씨는 더 작게, 근데 더 눈에 띄게요.”', who: 'kim',
+    pre: (F) => F.greet === 'bad' ? { text: '광고주가 길을 헤매서 10분 늦게 시작했다. 분위기가 조금 차갑다.', e: { stress: 5 } } : F.greet === 'good' ? { text: '마중 덕분에 광고주가 웃으며 자리에 앉았다.', e: { comm: 2 } } : null,
+    tip: '광고주 요청이 서로 부딪히면 그 자리에서 다 약속하지 말고, 받아 적은 뒤 “우선순위를 정리해서 다시 드리겠다”고 해요. 회의가 끝나면 그날 안에 정리 메일을 보내요.', choices: [
+      { t: '요청을 하나씩 받아 적고 “정리해서 메일 드리겠습니다”', e: { work: 4, sense: 4, rep: 3, aff: { kim: 3 } }, set: { clientAsk: 'memo' }, say: '(광고주) 좋네요. 메일 기다릴게요.', next: '다음 상황 → 내일 이 미팅의 정리 메일을 보내야 해요.', p: 45 },
+      { t: '“네, 다 반영하겠습니다!” 바로 약속한다', e: { comm: 3, rep: -2 }, set: { clientAsk: 'promise' }, say: '(김 팀장, 작게) …디자인팀이 울겠네요.', next: '다음 상황 → 디자인팀이 이 약속을 곧 알게 돼요.', p: 26 },
+      { t: '“로고를 키우면서 덜 눈에 띄게는 어렵습니다” 바로 반박한다', e: { work: 2, wit: 2, sense: -4 }, set: { clientAsk: 'argue' }, say: '(광고주) 그걸 해 달라고 맡긴 건데요?', p: 17 },
+      { t: '팀장님 얼굴만 보며 웃는다', e: { mental: 2, rep: -2 }, set: { clientAsk: 'none' }, say: '(김 팀장) 신입이 메모 좀 해 줄래요?', p: 12 }] },
+  clientFollow: { scene: 'mail', tag: '업무 · 미팅 후속 메일', q: '광고주 미팅 다음 날. 어제 받은 수정 요청을 정리해 메일로 보내야 한다', who: 'kim',
+    pre: (F) => F.clientAsk === 'promise' ? { text: '디자인팀 메신저: “어제 전부 반영한다고 하셨다면서요…? 일정이 안 나와요.”', e: { stress: 8, comm: -2 } } : F.clientAsk === 'none' ? { text: '메모가 없다. 어제 광고주가 뭐라고 했더라…', e: { stress: 5 } } : null,
+    tip: '후속 메일은 ① 회의 날짜와 참석자 ② 요청 사항에 번호 ③ 우리 답변과 일정 ④ 확인 부탁 순서로 써요. 팀장님을 참조(CC)에 넣는 것도 잊지 말고요.', choices: [
+      { t: '요청 사항에 번호를 매기고 일정과 함께 팀장님 참조로 보낸다', e: { work: 5, rep: 4, sense: 3 }, set: { follow: 'good' }, say: '(광고주 답장) 깔끔하게 정리해 주셔서 감사합니다.', next: '다음 상황 → 이 메일은 최종 시안 보고 날 다시 빛나요.', p: 48 },
+      { t: '“말씀하신 대로 진행하겠습니다” 한 줄만 보낸다', e: { work: 1, sense: -2 }, set: { follow: 'short' }, say: '(광고주 답장) …어떤 걸 말씀하시는 거죠?', p: 24 },
+      { t: '팀장님 참조 없이 광고주에게만 보낸다', e: { work: 3, sense: -3, aff: { kim: -2 } }, set: { follow: 'nocc' }, say: '(김 팀장) 이 메일 나도 봤어야 했는데요.', p: 18 },
+      { t: '메일 대신 광고주에게 바로 전화한다', e: { comm: 3, work: -1 }, set: { follow: 'call' }, say: '(광고주) 통화 좋았어요. 그래도 내용은 메일로 주세요.', p: 10 }] },
+  projMid: { scene: 'meet', tag: '업무 · 프로젝트 A 중간 점검', q: '프로젝트 A 중간 점검 회의. 경쟁사 조사 결과를 공유할 차례다', who: 'kim',
+    pre: (F) => F.projA === 'own' ? { text: '혼자 맡겠다고 한 조사, 어젯밤 11시까지 붙잡고 있었다…', e: { stress: 6, work: 2 } } : F.projA === 'pair' ? { text: '박 대리와 나눠서 한 덕분에 하루 일찍 끝났다.', e: { stress: -4 } } : F.projA === 'quiet' || F.projA === 'idea' ? { text: '박 대리가 조사 자료를 넘기며 말한다. “다음엔 직접 해 봐요.”', e: { aff: { park: -2 } } } : null,
+    tip: '중간 점검에선 “다 했습니다”보다 “여기까지 했고, 여기서 막혔습니다”가 더 좋아요. 막힌 곳을 일찍 말할수록 고칠 시간이 생겨요.', choices: [
+      { t: '한 장 요약부터 보여 주고, 막힌 부분을 솔직히 말한다', e: { work: 4, rep: 4, sense: 2 }, set: { projMid: 'good' }, say: '핵심이 바로 보이네요. 막힌 건 같이 풀어요.', next: '다음 상황 → 이 피드백은 발표 리허설 때 이어져요.', p: 44 },
+      { t: '조사한 자료 40장을 처음부터 다 넘긴다', e: { work: 2, sense: -3, stress: 4 }, set: { projMid: 'long' }, say: '…그래서 결론이 뭐예요?', p: 27 },
+      { t: '“거의 다 됐습니다” 하고 다음 주로 미룬다', e: { rep: -4, mental: 2 }, set: { projMid: 'late' }, say: '거의가 몇 퍼센트예요?', next: '다음 상황 → 미룬 일은 리허설 날 돌아와요.', p: 19 },
+      { t: '경쟁사 광고를 신나게 흉내 내며 설명한다', e: { wit: 4, comm: 2, sense: -1 }, set: { projMid: 'fun' }, say: '하하, 기억엔 확실히 남네요.', p: 10 }] },
+  snsCheck: { scene: 'sns', tag: '업무 · SNS 게시물 검수', q: '이벤트 게시물 업로드 10분 전. 문구에 “전 품목 최대 70% 할인!”이라고 쓰여 있는데, 기획안에는 50%였다', who: 'park',
+    tip: '숫자, 날짜, 링크는 올리기 전에 원본(기획안)과 꼭 맞춰 봐요. 할인율 같은 숫자가 틀리면 바로 고객 문의와 사과문으로 이어져요.', choices: [
+      { t: '업로드를 멈추고 박 대리에게 바로 확인한다', e: { work: 4, sense: 4, rep: 3, aff: { park: 3 } }, say: '(박 대리) 헉, 잡아 줘서 고마워요. 70%였으면 큰일 날 뻔.', p: 52 },
+      { t: '내가 50%로 고쳐서 그냥 올린다', e: { work: 3, sense: -1 }, say: '(박 대리) 고친 건 좋은데, 고쳤다고 말은 해 줘요.', p: 25 },
+      { t: '정해진 시간이니 그대로 올린다', e: { work: -3, rep: -5, stress: 10 }, say: '(댓글) “70% 맞나요? 장바구니 다 담았는데요” …', p: 15 },
+      { t: '이모지를 잔뜩 넣어 더 눈에 띄게 다듬는다', e: { wit: 3, sense: -3 }, say: '(박 대리) 이모지 말고 숫자를 봐 줘요!', p: 8 }] },
+  designFeedback: { scene: 'desk', tag: '업무 · 시안 피드백', q: '디자인팀이 보낸 배너 시안. 솔직히 좀 별로다. 피드백 메신저를 보내야 한다', who: 'kim',
+    tip: '시안 피드백은 “별로예요” 대신 무엇을, 왜, 어떻게 바꾸면 좋을지 구체적으로 말해요. 좋은 점 하나를 먼저 말하면 듣는 사람도 받아들이기 쉬워요.', choices: [
+      { t: '“색 조합 좋아요! 다만 할인율이 작아 보여서, 숫자를 두 배로 키워 주실 수 있을까요?”', e: { work: 4, comm: 4, sense: 3 }, say: '(디자인팀) 오, 바로 이해했어요. 30분이면 돼요.', p: 47 },
+      { t: '“음… 뭔가 좀 아쉬워요. 느낌 있게 다시 부탁드려요”', e: { work: -2, comm: -2 }, say: '(디자인팀) …느낌이 뭔데요?', p: 28 },
+      { t: '그냥 “좋아요!” 하고 내가 몰래 고친다', e: { work: 2, sense: -4 }, say: '(디자인팀) 제 파일 누가 건드렸어요?', p: 15 },
+      { t: '화면 캡처에 빨간 동그라미 20개를 쳐서 보낸다', e: { work: 3, comm: -3, stress: 3 }, say: '(디자인팀) …하나씩 이유도 알려 주실래요?', p: 10 }] },
+  budgetAsk: { scene: 'desk', money: true, tag: '업무 · 품의서', q: '광고 촬영 소품비 32만 원. 먼저 사고 나중에 영수증 처리해도 될까?', who: 'kim',
+    tip: '회사 돈은 “쓰기 전에” 품의(사전 승인)부터 받아요. 결재 순서는 보통 담당 → 팀장 → 부서장이고, 금액과 이유를 한 줄로 분명히 적어요.', choices: [
+      { t: '품의서에 금액과 이유를 적어 팀장님 → 부서장님 순서로 올린다', e: { work: 4, sense: 4, finance: 2 }, say: '(김 팀장) 승인했어요. 먼저 올려 줘서 좋아요.', p: 46 },
+      { t: '일단 내 카드로 사고 나중에 청구한다', e: { work: 1, sense: -3, money: -320000 }, say: '(총무) 사전 승인 없는 건 처리가 어려워요…', p: 26 },
+      { t: '부서장님께 바로 결재를 올린다', e: { sense: -3, aff: { kim: -2, boss: 1 } }, say: '(김 팀장) 저를 건너뛰셨네요?', p: 18 },
+      { t: '“32만 원이면 소품 없이 찍어도 되지 않을까요?”', e: { finance: 2, work: -2, comm: -1 }, say: '(박 대리) 그 소품이 콘셉트의 핵심인데…', p: 10 }] },
+  weeklyReport: { scene: 'desk', tag: '업무 · 주간 보고', q: '김 팀장님이 말한다. “이번 주 한 일, 3분만 들어 볼까요?”', who: 'kim',
+    tip: '주간 보고는 한 일 → 결과 → 다음 주 할 일 → 도움이 필요한 것 순서로 해요. 잘된 일만 말하지 말고 막힌 일도 같이 꺼내야 도움을 받을 수 있어요.', choices: [
+      { t: '한 일·결과·다음 주 계획을 세 줄로 말하고, 도움이 필요한 걸 덧붙인다', e: { work: 4, rep: 4, sense: 3, aff: { kim: 3 } }, say: '3분도 안 걸렸네요. 도움 필요한 건 내가 챙길게요.', p: 45 },
+      { t: '한 일을 월요일부터 순서대로 다 말한다', e: { work: 2, sense: -2 }, say: '…아직 수요일 얘기인데 벌써 5분이에요.', p: 30 },
+      { t: '잘한 일만 말하고 실수는 뺀다', e: { rep: 1, sense: -3 }, say: '막힌 건 없었어요? 정말요?', p: 17 },
+      { t: '“특별한 건 없었습니다”', e: { rep: -4 }, say: '일주일 동안 특별한 게 없었다고요?', p: 8 }] },
+  projFinal: { scene: 'meet', tag: '업무 · 발표 리허설', q: '내일 광고주 앞에서 할 프로젝트 A 발표 리허설. 김 팀장님이 “5분 안에 끝내 봐요” 한다', who: 'kim',
+    pre: (F) => F.projMid === 'late' ? { text: '미뤄 둔 조사 때문에 리허설 자료가 반쯤 비어 있다.', e: { stress: 8, rep: -2 } } : F.projMid === 'good' ? { text: '중간 점검 때 받은 피드백을 반영해 두어서 자료가 탄탄하다.', e: { mental: 3 } } : null,
+    tip: '발표는 결론 → 근거 → 요청 순서로 해요. 5분이면 슬라이드는 5장 안팎이 알맞아요. 시간을 재며 한 번은 꼭 소리 내어 연습해요.', choices: [
+      { t: '결론 한 줄로 시작해 4분 50초에 끝낸다', e: { work: 4, rep: 5, sense: 2, aff: { kim: 3 } }, say: '완벽해요. 내일도 이대로만 해요.', p: 41 },
+      { t: '배경 설명부터 하다가 12분이 걸린다', e: { work: 1, sense: -3, stress: 5 }, say: '내일은 광고주가 중간에 시계를 볼 거예요.', p: 30 },
+      { t: '대본을 그대로 읽는다', e: { work: 2, comm: -2 }, say: '눈은 화면 말고 사람을 봐요.', p: 21 },
+      { t: '“내일 잘하겠습니다!” 리허설을 건너뛴다', e: { rep: -5, mental: 3 }, say: '…리허설도 일이에요.', p: 8 }] },
+  clientFinal: { scene: 'ad', tag: '업무 · 최종 시안 보고', q: '광고주에게 최종 시안을 보여 주는 날. 광고주가 말없이 시안을 한참 들여다본다', who: 'kim',
+    pre: (F) => F.follow === 'good' ? { text: '지난번 정리 메일 덕분에 광고주가 수정 사항을 미리 다 알고 왔다.', e: { rep: 3 } } : F.follow === 'short' || F.follow === 'nocc' ? { text: '광고주: “지난번에 말씀드린 거, 반영이 안 된 것 같은데요?”', e: { stress: 6, rep: -2 } } : null,
+    tip: '시안을 보여 줄 땐 “요청하신 ①②③을 이렇게 반영했습니다”처럼 지난 요청과 짝을 지어 설명해요. 마음에 안 들어 하면 어디가 걸리는지 구체적으로 물어봐요.', choices: [
+      { t: '지난 요청 번호대로 반영한 곳을 하나씩 짚어 준다', e: { work: 4, rep: 5, sense: 2, aff: { kim: 3 } }, say: '(광고주) 이번엔 딱 맞네요. 이대로 가죠.', p: 43 },
+      { t: '“어디가 제일 마음에 걸리세요?” 먼저 묻는다', e: { comm: 4, sense: 3 }, say: '(광고주) 음… 사실 색은 좋아요. 문구만 하나 바꾸죠.', p: 24 },
+      { t: '광고주가 말할 때까지 조용히 기다린다', e: { mental: -2 }, say: '(광고주) …설명 좀 해 주시겠어요?', p: 25 },
+      { t: '“이게 요즘 트렌드입니다” 밀어붙인다', e: { wit: 2, sense: -4, rep: -2 }, say: '(광고주) 트렌드보다 우리 고객이 중요해요.', p: 8 }] },
+  intern: { scene: 'lobby', tag: '업무 · 인턴 안내', q: '오늘부터 출근한 인턴이 출입문 앞에서 두리번거린다. 3주 전의 나처럼', who: 'park',
+    tip: '처음 온 사람에게는 자리, 화장실·탕비실, 메신저 등록, 오늘 할 일 네 가지만 알려 줘도 충분해요. 내가 첫날 제일 헤맸던 걸 떠올려 봐요.', choices: [
+      { t: '자리, 탕비실, 화장실을 한 바퀴 돌며 직접 안내한다', e: { comm: 5, rep: 3, sense: 2 }, say: '(인턴) 감사합니다! 덕분에 덜 떨려요.', p: 44 },
+      { t: '“박 대리님께 물어보세요” 하고 자리로 간다', e: { comm: -3, sense: -2 }, say: '(인턴) 박 대리님이… 누구세요?', p: 22 },
+      { t: '내가 3주 동안 겪은 실수담을 30분 동안 들려준다', e: { wit: 3, comm: 2, work: -2 }, say: '(인턴) 재밌는데… 제 자리는 어디예요?', p: 20 },
+      { t: '사내 위키 링크만 메신저로 보내 준다', e: { work: 1, comm: -1 }, say: '(인턴) 링크를 눌렀더니 권한이 없대요…', p: 14 }] },
+  launch: { scene: 'desk', tag: '업무 · 결과 보고', q: '봄 캠페인이 열린 지 일주일. 클릭률은 목표의 120%, 매출은 목표의 90%. 김 팀장님께 보고한다', who: 'kim',
+    tip: '결과 보고는 좋은 숫자와 아쉬운 숫자를 같이 말해요. 아쉬운 숫자에 원인 추측과 다음에 할 일을 붙이면 그게 “분석”이에요.', choices: [
+      { t: '“클릭은 목표 초과, 매출은 90%입니다. 상세 페이지 이탈이 원인 같아 다음 주에 고치겠습니다”', e: { work: 5, rep: 5, sense: 2, aff: { kim: 3 } }, say: '이게 진짜 보고예요. 잘했어요.', p: 42 },
+      { t: '“클릭률 120%! 대성공입니다!”만 강조한다', e: { comm: 2, sense: -3 }, say: '…매출은요?', p: 30 },
+      { t: '매출 90%가 부끄러워 보고를 미룬다', e: { rep: -4, stress: 6 }, say: '숫자는 이미 봤어요. 왜 말 안 했어요?', p: 18 },
+      { t: '엑셀 원본 파일만 메일로 보낸다', e: { work: 2, comm: -2 }, say: '해석은 누가 하죠?', p: 10 }] },
+  selfReview: { scene: 'desk', tag: '업무 · 자기평가서', q: '다음 주는 수습 평가. 자기평가서의 “가장 성장한 점” 칸이 비어 있다', who: 'kim',
+    tip: '자기평가서는 형용사 말고 사례로 써요. “꼼꼼해졌다”보다 “SNS 할인율 오류를 올리기 전에 잡았다”가 훨씬 잘 읽혀요.', choices: [
+      { t: '이번 달 있었던 일 하나를 숫자와 함께 적는다', e: { work: 4, rep: 4, sense: 2 }, say: '(김 팀장 메모) 구체적이라 좋네요.', p: 46 },
+      { t: '“모든 면에서 성장했습니다”라고 적는다', e: { rep: -2 }, say: '(김 팀장 메모) 모든 면이 어떤 면이죠?', p: 24 },
+      { t: '부족했던 점만 길게 적는다', e: { sense: 1, mental: -3 }, say: '(김 팀장 메모) 너무 자책하지 마요. 잘한 것도 많았어요.', p: 18 },
+      { t: '박 대리에게 대신 써 달라고 부탁한다', e: { comm: 1, rep: -3, aff: { park: -2 } }, say: '(박 대리) 이건… 본인이 써야죠.', p: 12 }] },
+  designRevise: { scene: 'desk', tag: '업무 · 퇴근 직전 수정 요청', q: '오후 5시 50분. 디자인팀 수정본이 왔다. 좋아졌는데, 버튼 색 하나만 더 바꾸고 싶다', who: 'kim',
+    tip: '퇴근 직전 수정 요청은 급한 일인지부터 따져요. 내일 오전에 해도 되는 일이면 “내일 오전 중에 부탁드려도 될까요?”처럼 마감을 같이 말해요.', choices: [
+      { t: '“수정 감사합니다! 버튼 색 하나만, 내일 오전 중에 부탁드려도 될까요?”', e: { comm: 4, sense: 4, work: 2 }, say: '(디자인팀) 네, 내일 10시까지 드릴게요. 배려 감사해요.', p: 49 },
+      { t: '“지금 바로 하나만 더 부탁드려요!”', e: { work: 2, comm: -3, stress: 3 }, say: '(디자인팀) …저 지금 가방 메고 있었는데요.', p: 23 },
+      { t: '그냥 넘어간다. 버튼 색쯤이야', e: { mental: 2, work: -2 }, say: '(다음 날 김 팀장) 버튼이 배경에 묻히네요?', p: 18 },
+      { t: '디자인 프로그램을 열어 내가 직접 바꾼다', e: { wit: 2, sense: -3 }, say: '(디자인팀) 원본 파일은 저희가 관리해요…', p: 10 }] },
+  clientGift: { scene: 'ad', tag: '업무 · 거래처 선물', q: '미팅이 끝나자 광고주가 봉투를 내민다. “고생하셨어요. 상품권 10만 원이에요, 부담 갖지 마시고.”', who: 'kim',
+    tip: '거래처에서 주는 돈이나 상품권은 금액이 작아도 받지 않는 게 원칙이에요. 정중히 사양하고, 어쩔 수 없이 받았다면 바로 팀장님께 알리고 회사 규정대로 처리해요.', choices: [
+      { t: '“마음만 감사히 받겠습니다. 회사 규정상 받을 수가 없어서요”', e: { sense: 5, rep: 4, aff: { kim: 3 } }, say: '(광고주) 아, 그렇죠. 제가 괜히… 오히려 더 믿음이 가네요.', p: 52 },
+      { t: '일단 받고 김 팀장님께 바로 알린다', e: { sense: 2, rep: 1 }, say: '(김 팀장) 잘 말해 줬어요. 이건 제가 정중히 돌려드릴게요.', p: 24 },
+      { t: '“감사합니다!” 받아서 주머니에 넣는다', e: { money: 100000, sense: -6, rep: -5, stress: 6 }, say: '(다음 날 김 팀장) …혹시 어제 광고주한테 뭐 받았어요?', p: 16 },
+      { t: '“팀 간식비로 쓸게요!” 받아서 탕비실에 둔다', e: { comm: 2, sense: -3 }, say: '(김 팀장) 마음은 알겠는데, 그것도 받으면 안 돼요.', p: 8 }] },
+  retro: { scene: 'meet', tag: '업무 · 프로젝트 회고', q: '프로젝트 A 회고 회의. 김 팀장님이 말한다. “잘한 점 하나, 아쉬운 점 하나씩 말해 봐요.”', who: 'kim',
+    tip: '회고는 누구 탓을 하는 자리가 아니에요. 잘한 것(Keep), 아쉬운 것(Problem), 다음에 해 볼 것(Try)을 하나씩 말하면 다음 프로젝트가 쉬워져요.', choices: [
+      { t: '“검수를 두 번 한 건 좋았고, 시안 요청을 늦게 정리한 게 아쉬워요. 다음엔 미팅 당일에 정리하겠습니다”', e: { work: 4, rep: 4, sense: 3, aff: { kim: 3 } }, say: '좋아요. 다음 프로젝트 체크리스트에 넣을게요.', p: 45 },
+      { t: '“다 좋았습니다!”', e: { comm: 1, rep: -2 }, say: '정말요? 하나도 아쉬운 게 없었어요?', p: 26 },
+      { t: '“디자인팀이 늦어서 힘들었어요”', e: { sense: -4, comm: -3 }, say: '…회고는 남 탓하는 자리는 아니에요.', p: 17 },
+      { t: '박 대리 덕분에 배운 점을 콕 집어 고마워한다', e: { comm: 5, aff: { park: 4 } }, say: '(박 대리) 아니 뭘요… 저도 덕분에 편했어요.', p: 12 }] },
+});
+
+// 막내의 회식 장소 잡기 (9일차): 후보 비교 → 부서장님의 “고깃집 말고?” → 예약 전화
+Object.assign(CARDS, {
+  venueCheck: { scene: 'venue', tag: '업무 · 회식 장소 알아보기 ①', q: '김 팀장: “내일 회식 장소 좀 알아봐 줘요. 11명이고, 부서장님도 오셔.” 지도 앱에 후보가 세 곳 떴다', who: 'kim',
+    pre: () => ({ text: '① 숯불 고깃집: 리뷰 4.8(최근 리뷰에 “불친절” 몇 개) · 룸 8인 · 주차 불가 · 도보 15분  ② 회사 앞 갈빗집: 리뷰 4.1 · 룸 12인 · 주차 3대 · 도보 5분  ③ 한우집: 리뷰 4.6 · 룸 14인 · 주차 가능 · 차로 20분(금요일 퇴근길 정체 구간)' }),
+    tip: '회식 장소는 ① 인원이 다 들어가는 룸 ② 주차 ③ 최근 리뷰 ④ 퇴근 시간 기준 가는 길 ⑤ 1인 예산을 같이 봐요. 후보 2~3곳을 표로 정리해 결정권자가 고르게 하면 실패가 적어요.', choices: [
+      { t: '세 곳을 룸·주차·최근 리뷰·가는 길·1인 예산 표로 정리해 팀장님께 보여 드린다', e: { work: 4, sense: 5, rep: 3, aff: { kim: 3 } }, set: { venue: 'table' }, say: '(김 팀장) 표로 보니까 바로 고르겠네요. ②번 갈빗집이 무난하겠는데… 부서장님께도 한번 여쭤봐요.', p: 38 },
+      { t: '평점이 제일 높은 ① 숯불 고깃집으로 바로 정한다', e: { sense: -2, work: 1 }, set: { venue: 'famous' }, say: '(김 팀장) 거기 룸 8인이라면서요. 11명인데? 주차도 안 되고, 부서장님 차 가져오실 텐데.', p: 30 },
+      { t: '“늘 가던 데가 편하죠” 하고 ② 회사 앞 갈빗집으로 한다', e: { sense: 1, mental: 2 }, set: { venue: 'usual' }, say: '(박 대리) 무난하네요. …근데 지난달에도 거기였던 것 같은데요.', p: 22 },
+      { t: '팀 단톡방에 “어디 가고 싶으세요?” 투표를 올린다', e: { comm: 2, sense: -2, stress: 4 }, set: { venue: 'vote' }, say: '(정 사원) 저는 아무거나요! (박 대리) 아무 데나요. (김 팀장) 알아서 해요. …결국 원점이다.', p: 10 }] },
+  venueBoss: { scene: 'venueBoss', tag: '업무 · 회식 장소 알아보기 ②', q: '팀장님께 보고하는데, 지나가던 부서장님이 한마디 하신다. “또 고깃집이야? 고깃집 말고 딴 데 없나?”', who: 'boss',
+    tip: '윗사람의 “딴 데 없나?”는 대개 취향 힌트예요. 바로 아무 데나 바꾸지 말고 “어떤 쪽이 좋으실까요?” 한 번 여쭤본 뒤, 대안 1~2곳을 다시 드려요. 최종 결정은 팀장님과 맞춰요.', choices: [
+      { t: '“혹시 생각해 두신 메뉴가 있으실까요?” 여쭤보고, 룸 있는 중식당·한정식 두 곳을 오후에 다시 보고한다', e: { sense: 5, comm: 3, aff: { boss: 3, kim: 2 } }, set: { venueBoss: 'ask' }, say: '(부서장) 요즘 속이 좀 그래서 말이야. 중식 괜찮네. 룸 있는 데로 해요.', p: 40 },
+      { t: '“네, 바로 바꾸겠습니다!” 하고 근처 횟집으로 다시 잡는다', e: { sense: -1, stress: 4 }, set: { venueBoss: 'rush' }, say: '(김 팀장) …회 못 먹는 사람 있는지는 확인했어요? 정 사원 회 못 먹어요.', p: 25 },
+      { t: '“팀원들이 고기를 원해서요” 하고 그대로 간다', e: { sense: -4, rep: -2, aff: { boss: -3 } }, set: { venueBoss: 'keep' }, say: '(부서장) …그래, 다들 좋다면야. (표정이 묘하다)', p: 15 },
+      { t: '김 팀장님께 조용히 “부서장님 말씀대로 바꿀까요?” 여쭤 방향을 맞춘다', e: { sense: 3, aff: { kim: 3 } }, set: { venueBoss: 'kim' }, say: '(김 팀장) 부서장님 요즘 고기 잘 안 드세요. 중식 룸으로 가요. 잘 물어봤어요.', p: 20 }] },
+  venueBook: { scene: 'venue', tag: '업무 · 회식 장소 알아보기 ③ 예약', q: '식당에 전화했다. “내일 금요일 7시요? 룸은 8인실밖에 안 남았어요. 11분이면 홀로 하셔야…”', who: 'kim',
+    pre: (F) => (F.venueBoss === 'rush' ? { text: '횟집은 결국 정 사원 때문에 취소. 처음부터 다시 알아보느라 시간이 빠듯하다.', e: { stress: 4 } } : null),
+    tip: '예약은 인원·시간·룸 여부·예약자 이름을 말로 확인한 뒤 문자로 한 번 더 받아 둬요. 원하는 조건이 안 되면 바로 2순위로 넘어가고, 바뀐 이유를 팀장님께 한 줄로 보고해요. 금요일 저녁은 하루 전에도 꽉 차요.', choices: [
+      { t: '8인실 옆 테이블을 붙여 달라고 협의하고, 인원·시간·예약자 이름을 문자로 확인받는다', e: { work: 3, sense: 4, rep: 2 }, set: { booked: 'good' }, say: '(식당) 네, 룸 바로 옆 테이블 붙여 둘게요. 예약 확인 문자 보내 드렸습니다.', p: 40 },
+      { t: '룸이 되는 2순위 식당으로 바로 바꾸고, 팀장님께 변경 사유를 한 줄로 보고한다', e: { sense: 3, comm: 2, aff: { kim: 2 } }, set: { booked: 'alt' }, say: '(김 팀장) 사유까지 말해 주니 좋네요. 거기로 해요. 약도는 팀 메일로 공유해 줘요.', p: 30 },
+      { t: '“그럼 홀로 할게요” 하고 끊는다', e: { sense: -3 }, set: { booked: 'hall' }, say: '(박 대리) 홀이면 옆 테이블 소리 때문에 건배사 아무도 못 들을 텐데요…', p: 20 },
+      { t: '바쁘니까 예약은 내일 아침에 하기로 미룬다', e: { sense: -5, stress: 6 }, set: { booked: 'none' }, say: '(다음 날 아침) “금요일 저녁 7시는 이미 다 찼어요.” …큰일이다.', p: 10 }] },
+});
 // the demo's keyword scoring for a toast, unchanged except stat names (nun → sense)
 function scoreToast(t) {
   const team = /우리|함께|팀|모두|동료/.test(t.replace(/팀장|부장|사장|과장/g, '')), thanks = /덕분|감사|고생/.test(t), boss = /팀장|부장|사장|과장|상무|이사/.test(t),
@@ -3295,6 +3521,16 @@ function applyFx(e, who) {
   const aff = e.aff || (PEOPLE[who] ? { [who]: clamp(Math.round(((e.rep || 0) + (e.comm || 0)) / 2), -5, 5) } : {});
   for (const [id, n] of Object.entries(aff)) if (n && PEOPLE[id]) { const b = S.aff[id]; addAff(id, n); out.push([PEOPLE[id].name + ' ♥', S.aff[id] - b, S.aff[id] - b < 0 ? 'neg' : 'heart']); }
   return out.filter((c) => c[1]);
+}
+// 카드 선택 직전 상태를 찍어 두고(다시 고르기용), 그대로 되돌려요
+const FX_KEYS = ['fatigue', 'finance', 'money', 'savings', 'emergency', 'installment'];
+function snapFx() { return JSON.parse(JSON.stringify({ stats: S.stats, aff: S.aff, flags: S.flags, ...Object.fromEntries(FX_KEYS.map((k) => [k, S[k]])) })); }
+function restoreFx(s) {
+  Object.assign(S.stats, s.stats); Object.assign(S.aff, s.aff);
+  for (const k of Object.keys(S.flags)) delete S.flags[k];
+  Object.assign(S.flags, s.flags);
+  FX_KEYS.forEach((k) => { S[k] = s[k]; });
+  renderQuest();
 }
 let card = null;
 // linked cards: a choice can `set` flags; later cards read them through `when` (show a choice) and `pre` (a consequence shown on open)
@@ -3326,7 +3562,7 @@ function renderCard() {
     go.type = 'submit'; go.disabled = done; form.append(input, go);
     form.addEventListener('submit', (ev) => {
       ev.preventDefault(); const t = input.value.trim(); if (!t || card.picked !== null) return;
-      const r = d.score(t); card.txt = t; card.picked = 0; card.chips = applyFx(r.e, d.who); card.say = r.say; AU.play('ding'); renderCard();
+      const r = d.score(t); card.snap = snapFx(); card.txt = t; card.picked = 0; card.chips = applyFx(r.e, d.who); card.say = r.say; AU.play('ding'); renderCard();
     });
     body.append(form);
     if (!done) {
@@ -3341,7 +3577,7 @@ function renderCard() {
       b.append(el('b', null, 'ABCD'[i]), el('span', null, ch.t));
       b.addEventListener('click', () => {
         if (card.picked !== null) return;
-        card.picked = i; if (ch.set) Object.assign(S.flags, ch.set);
+        card.snap = snapFx(); card.picked = i; if (ch.set) Object.assign(S.flags, ch.set);
         card.chips = applyFx(ch.e, d.who); card.say = ch.say; card.next = ch.next || '';
         AU.play(STAT_KEYS.reduce((a, k) => a + (ch.e[k] || 0), 0) >= 0 ? 'good' : 'bad'); renderCard();
       });
@@ -3366,7 +3602,14 @@ function renderCard() {
     }
     if (d.note) res.append(el('p', 'cd-note', d.note));
     const foot = el('div', 'cd-foot'), go = el('button', null, '다음'); go.type = 'button'; go.id = 'dc-go';
-    go.addEventListener('click', closeCard); foot.append(go); res.append(foot);
+    go.addEventListener('click', closeCard);
+    // 이 카드에서만: 고른 결과(수치·호감도·이후 이야기 flag)를 되돌리고 다시 고르기
+    if (c.snap && d.kind !== 'split') {
+      const again = el('button', 'cd-again', '다시 고르기'); again.type = 'button'; again.id = 'dc-again';
+      again.addEventListener('click', () => { restoreFx(c.snap); Object.assign(c, { snap: null, picked: null, chips: [], say: '', next: '' }); renderCard(); });
+      foot.append(again);
+    }
+    foot.append(go); res.append(foot);
     body.append(res);
     setTimeout(() => go.focus({ preventScroll: true }), 50);
   }
@@ -3424,7 +3667,7 @@ function renderSplit(body, c, d) {
 function runCards(ids, done) { let i = 0; const nextCard = () => (i < ids.length ? openCard(ids[i++], nextCard) : done()); nextCard(); }
 // a card that sits inside a 3D day as a quest step (at the desk or the meeting table)
 const curQ = () => MAIN[S.step] || null;
-function openQuestCard() { const q = curQ(); if (q && q.card) openCard(q.card, () => complete(q.id)); }
+function openQuestCard() { const q = curQ(); if (!q || !q.card) return; if (q.cards) runCards(q.cards, () => complete(q.id)); else openCard(q.card, () => complete(q.id)); }
 
 // 하루 정산: what changed today, then overnight recovery and save
 const OVERNIGHT = 30;
@@ -3537,7 +3780,7 @@ function showFinal() {
   for (const [k, v] of [['1년 후 통장', y.money], ['적금 누적', y.savings], ['비상금', y.emergency], ['남은 카드 할부', y.installment]]) { const d = el('div'); d.append(el('span', null, k), el('b', null, won(v))); if (v < 0) d.classList.add('neg'); sum.append(d); }
   const dist = el('div', 'fin-dist'); const bar = el('div', 'q-meter'), bi = el('i'); bi.style.width = share * 4 + '%'; bar.append(bi);
   dist.append(el('span', null, `플레이어 중 ${c.join('')} 유형 비율 ${share}% (예시 데이터)`), bar);
-  const line = `첫 출근 20일 결과: ${TYPES[top][0]} × ${money} (${c.join('')}) · ${ending[0]} · 수습 ${probation[0]}`;
+  const line = `이사원의 첫 출근 20일 결과: ${TYPES[top][0]} × ${money} (${c.join('')}) · ${ending[0]} · 수습 ${probation[0]}`;
   const copy = el('button', 'sec', '결과 문구 복사'); copy.type = 'button';
   copy.addEventListener('click', () => { const done = () => { copy.textContent = '복사했어요'; }; if (navigator.clipboard) navigator.clipboard.writeText(line).then(done, () => { copy.textContent = line; }); else copy.textContent = line; });
   const again = el('button', null, '처음부터 다시'); again.type = 'button'; again.addEventListener('click', newRun);
@@ -3565,9 +3808,11 @@ function resetGame() {
   P.x = 0; P.z = 9; P.vx = P.vz = 0; P.face = Math.PI; moveTarget = null; cam.goal = 12;
   closeDialog(); closeMail(); $('endcard').hidden = true; $('daycard').hidden = true; applyPreset('morning'); setAway('park', false); renderQuest();
 }
+var cardDay = false; // var: frame() can run before this line is reached
 function beginDay() {
   resetGame();
   const d = today(); dayUI = true;
+  cardDay = d.kind === 'card'; document.body.classList.toggle('cardday', cardDay);
   const dc = $('daycard'); dc.classList.remove('cardmode');
   const kind = el('span', 'dc-kind' + (d.kind === 'card' ? ' card' : ''), d.kind === '3d' ? '사무실 (3D)' : '상황 카드');
   const parts = [el('small', null, `${dayName(d)} · 08:55`), kind, el('h2', 'dc-title', d.title), el('p', 'dc-desc', d.desc)];
@@ -3608,7 +3853,6 @@ function jumpTo(idx) {
   $('endcard').hidden = true; $('daycard').hidden = true; dayUI = false;
   if (!titleOn) beginDay(); else syncTitle();
 }
-
 // title screen + sound switches (title buttons and the settings panel share one state)
 let titleOn = true;
 function syncSound() {
@@ -3632,12 +3876,36 @@ function syncTitle() {
   const saved = R.day > 0;
   $('t-start').textContent = !saved ? '출근하기' : R.day >= DAYS.length ? '20일 결과 보기' : `이어하기 · ${dayName(today())}`;
   $('t-new').hidden = !saved;
-  $('jump-day').value = String(Math.min(R.day, DAYS.length - 1));
+  setJump(Math.min(R.day, DAYS.length - 1));
+}
+// 날짜 이동 목록: 기본 select에는 배지를 못 넣어서 직접 만든 목록이에요 (설정창 안에서 아래로 펼쳐져요)
+let jumpIdx = 0;
+const kindPill = (d) => el('span', 'dc-kind' + (d.kind === 'card' ? ' card' : ''), d.kind === '3d' ? '3D' : '카드');
+const jumpRow = (d) => [el('span', 'dj-name', `${dayName(d)} · ${d.title}`), kindPill(d)];
+function setJump(i) {
+  jumpIdx = i;
+  $('jump-day').replaceChildren(...jumpRow(DAYS[i]));
+  [...$('jump-list').children].forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+}
+function openJump(open) {
+  $('jump-list').hidden = !open; $('jump-day').setAttribute('aria-expanded', String(open));
+  if (open) { const li = $('jump-list').children[jumpIdx]; if (li) li.scrollIntoView({ block: 'nearest' }); }
 }
 $('t-start').addEventListener('click', startDay);
 $('t-new').addEventListener('click', () => { newRun(); syncTitle(); startDay(); });
-$('jump-day').replaceChildren(...DAYS.map((d, i) => { const o = el('option', null, `${dayName(d)} · ${d.title}`); o.value = String(i); return o; }));
-$('jump-go').addEventListener('click', () => jumpTo(Number($('jump-day').value)));
+$('jump-list').replaceChildren(...DAYS.map((d, i) => {
+  const li = el('li'); li.setAttribute('role', 'option'); li.append(...jumpRow(d));
+  li.addEventListener('click', () => { setJump(i); openJump(false); $('jump-day').focus(); });
+  return li;
+}));
+setJump(Math.min(R.day, DAYS.length - 1));
+$('jump-day').addEventListener('click', () => openJump($('jump-list').hidden));
+$('jump-day').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); setJump(clamp(jumpIdx + (e.key === 'ArrowDown' ? 1 : -1), 0, DAYS.length - 1)); if (!$('jump-list').hidden) openJump(true); }
+  else if (e.key === 'Escape' && !$('jump-list').hidden) { e.stopPropagation(); openJump(false); }
+});
+document.addEventListener('pointerdown', (e) => { if (!$('jump-list').hidden && !e.target.closest('#jump-list, #jump-day')) openJump(false); });
+$('jump-go').addEventListener('click', () => { openJump(false); jumpTo(jumpIdx); });
 // 두 번 눌러야 지워져요 (웹에 올린 페이지에선 브라우저 confirm 창이 막혀서 버튼으로 한 번 더 묻습니다)
 {
   const b = $('jump-new'); let armT = 0;
@@ -3650,37 +3918,176 @@ $('jump-go').addEventListener('click', () => jumpTo(Number($('jump-day').value))
 syncTitle();
 // mail on my monitor
 const MAILS = [
-  { id: 'park', from: '박 대리', subj: '[요청] 11시 주간 회의 자료 출력 부탁해요', when: () => S.step >= MAIN.findIndex((q) => q.id === 'mail'), body: ['박 대리예요. 용건만 적을게요. 순서대로 하면 6시 전에 끝나요.', '1) 첨부한 3월 예산표에 수식이 틀린 칸이 세 개 있어요. 합계 칸을 누르고 F2로 수식을 확인해 주세요.', '2) 그다음 11시 주간 회의 자료를 5부 출력해서 창가 쪽 회의실 테이블에 올려주세요. 복합기는 출입문 옆에 있어요. 올린 다음엔 회의실 세팅도 부탁해요. 불, 온도, 화면이요.', '3) 회의 때 회의록도 부탁해요. 결정된 것, 담당, 마감만 적으면 돼요.', '4) 점심 전에 답장할 메일이 세 통 있어요. 오후엔 비품 택배가 올 거예요. 오면 제 자리로 갖다줘요.', '다 되면 결론만 한 줄로 보고해 줘요. 헤드폰 쓰고 있어도 들려요. 고마워요.'] },
-  { id: 'hr', from: '인사팀', subj: '신규 입사자 안내', body: ['입사를 환영합니다.', '사원증은 일주일 안에 발급됩니다. 그전까지는 출입문 옆 방문증을 써주세요.', '정수기 옆 컵은 자유롭게 쓰셔도 됩니다.'] },
-  { id: 'fac', from: '시설팀', subj: '복합기 사용 안내', body: ['복합기는 출입문 옆에 있습니다. 출력 전에 양면, 부수, 스테이플을 확인해 주세요.', '컬러 출력은 꼭 필요할 때만 부탁드립니다. 부서별로 매달 집계합니다.'] },
+  { id: 'park', from: 'park', to: ['me'], cc: ['kim'], tm: '09:05', subj: '[업무 요청] 금일 진행 업무 공유 및 11시 주간 회의 준비 건', when: () => S.step >= MAIN.findIndex((q) => q.id === 'mail'), att: ['3월예산표_검토요청.xlsx (48KB)'], body: ['이사원 님, 마케팅팀 박서연입니다.', '## 오전 업무', '오전 11시에 주간 회의가 있어, 회의 전까지 아래 업무를 순서대로 진행 부탁드립니다.', '첨부한 3월 예산표에 수식 오류가 있는 셀이 3개 있습니다. 합계 셀을 선택한 뒤 F2로 수식을 확인하시면 됩니다.', '예산표 확인 후에는 창가 쪽 회의실의 조명과 온도를 맞추고, 회의 자료를 화면에 띄울 수 있도록 화면 공유 연결까지 확인해 주시기 바랍니다. 회의 자료는 출력하지 않고 공유 폴더의 파일로 진행합니다.', '회의 중에는 회의록 작성을 부탁드립니다. 결정 사항, 담당자, 기한 세 가지만 정리하시면 됩니다.', '## 오후 업무', '오전 중 회신이 필요한 메일이 3건 있습니다. 오후에는 비품 택배가 도착할 예정이니 수량을 확인한 뒤 제 자리로 전달 부탁드립니다.', '업무가 끝나면 결과를 한 줄로 정리해 보고해 주시기 바랍니다.', '감사합니다.', '박서연 드림'] },
+  // ── 1일차
+  { id: 'hr', day: 0, tm: '08:30', from: 'hr', to: ['me'], cc: ['kim'], subj: '[인사팀] 입사를 환영합니다 - 입사 첫 주 안내사항', att: ['신규입사자_안내문.pdf (312KB)', '제출서류_체크리스트.hwp (24KB)'], body: ['이사원 님, 인사팀입니다.', '누리컴퍼니 입사를 환영합니다. 입사 첫 주에 확인하실 사항을 안내드립니다.', '## 출입 및 근무', '사원증은 입사일로부터 5영업일 이내에 발급됩니다. 발급 전까지는 1층 안내데스크에서 임시 출입증을 받아 사용하시면 됩니다.', '근무 시간은 09:00~18:00이며 점심시간은 12:00~13:00입니다. 출퇴근 기록은 사내 포털의 근태관리 메뉴에서 확인할 수 있습니다.', '## 제출 서류', '주민등록등본, 급여 이체용 통장 사본, 최종학력 졸업증명서 각 1부를 이번 주 금요일까지 인사팀에 제출해 주시기 바랍니다.', '## 입문 교육', '신입사원 입문 교육은 다음 주 수요일 10시, 3층 교육장에서 진행됩니다. 세부 일정은 별도로 안내드리겠습니다.', '문의 사항은 인사팀(내선 2201)으로 연락 주시기 바랍니다.', '감사합니다.'] },
+  { id: 'fac', day: 0, tm: '08:41', from: 'fac', to: ['team'], subj: '[시설팀] 회의실 화면 공유 장치 사용 안내 (페이퍼리스 회의)', body: ['마케팅팀 여러분, 경영지원본부 시설팀입니다.', '이번 달부터 사내 회의는 자료를 출력하지 않는 페이퍼리스 방식으로 진행되어, 5층 회의실 화면 공유 장치 사용 방법을 안내드립니다.', '노트북을 회의실 TV와 연결할 때는 테이블의 HDMI 케이블을 연결한 뒤 Win+P에서 “복제”를 선택하시면 됩니다. 무선으로 연결할 때는 TV 화면에 표시된 코드를 입력해 주시기 바랍니다.', '회의 자료는 회의 전날까지 공유 폴더에 올려 두시고, 회의 중에는 화면으로 함께 보시면 됩니다.', '장치 고장이나 연결 문제는 시설팀(내선 2240) 또는 사내 포털의 시설 요청 메뉴로 접수해 주시기 바랍니다.', '감사합니다.'] },
+  { id: 'it', day: 0, tm: '08:47', from: 'it', to: ['me'], subj: '[IT지원] 신규 계정 발급 안내 및 초기 비밀번호 변경 요청', body: ['이사원 님, 정보시스템실 IT지원팀입니다.', '사내 시스템 계정이 발급되어 안내드립니다. 사번(2026-1119)으로 그룹웨어(메일·전자결재), 사내 메신저, 사내 포털에 로그인할 수 있습니다.', '보안 정책에 따라 초기 비밀번호는 최초 로그인 후 24시간 이내에 변경해야 합니다. 비밀번호는 영문·숫자·특수문자를 포함해 10자 이상으로 설정해 주시고, 이후 90일마다 변경 안내가 발송됩니다.', '사내 메신저는 바탕화면의 설치 파일로 설치할 수 있습니다. 설치 중 문제가 생기면 IT지원팀(내선 1004)으로 연락 주시기 바랍니다.', '감사합니다.'] },
+  { id: 'weekly', day: 0, tm: '09:02', from: 'kim', to: ['team'], subj: '[마케팅팀] 주간 업무 보고 작성 기준 안내', att: ['주간업무보고_양식.docx (36KB)'], body: ['마케팅팀 여러분, 김도윤입니다.', '이번 주 이사원 님이 합류하여 주간 업무 보고 작성 기준을 다시 공유드립니다.', '주간 보고는 매주 금요일 17시까지 메일로 제출해 주시기 바랍니다. 항목은 금주 진행 업무, 결과 및 이슈, 차주 계획, 지원 필요 사항 네 가지입니다.', '항목별로 1~2줄, 결론부터 작성해 주시고 수치가 있는 내용은 수치로 적어 주시기 바랍니다. 양식은 첨부 파일을 참고해 주십시오.', '감사합니다.', '김도윤 드림'] },
+  // ── 2일차
+  { id: 'budgetRe', day: 1, tm: '08:52', from: 'park', to: ['me'], subj: 'RE: [업무 요청] 금일 진행 업무 공유 및 11시 주간 회의 준비 건', body: ['이사원 님, 박서연입니다.', '어제 보내 주신 3월 예산표 수정본 확인했습니다. 합계 셀 수식 오류 3건이 모두 정상적으로 수정되었습니다.', '한 가지 요청드릴 사항이 있습니다. 팀 공유 파일은 “문서명_날짜_버전” 형식으로 저장해 주시기 바랍니다. (예: 3월예산표_0302_v2.xlsx) “최종”, “진짜최종”과 같은 표기는 버전 확인이 어려워 사용하지 않고 있습니다.', '첫날 고생 많으셨습니다.', '감사합니다.', '박서연 드림'],
+    quote: { from: 'me', to: ['park'], day: 0, tm: '17:42', subj: 'RE: [업무 요청] 금일 진행 업무 공유 및 11시 주간 회의 준비 건', body: ['박서연 대리님, 이사원입니다.', '요청하신 3월 예산표의 수식 오류 3건을 수정하여 첨부드립니다.', '확인 부탁드립니다.', '감사합니다.', '이사원 드림'] } },
+  { id: 'kickInvite', day: 1, tm: '09:14', from: 'kim', to: ['team'], cc: ['dsg'], subj: '[회의 요청] 프로젝트 A(봄빛생활건강 봄 신제품 캠페인) 킥오프 회의', att: ['[봄빛] 봄 신제품 캠페인 브리프.pdf (2.4MB)'], body: ['마케팅팀, 디자인팀 여러분, 김도윤입니다.', '봄빛생활건강 봄 신제품 캠페인(이하 프로젝트 A)을 당사가 맡게 되어 킥오프 회의를 진행합니다.', '## 회의 개요', '- 일시: 금일 14:00~15:00', '- 장소: 5층 창가 쪽 회의실', '- 안건: 광고주 브리프 공유, 캠페인 일정(안) 검토, 업무 분장', '광고주 브리프를 첨부드리니 회의 전에 한 번씩 검토해 주시기 바랍니다.', '감사합니다.', '김도윤 드림'] },
+  { id: 'kickMin', day: 1, tm: '16:40', from: 'park', to: ['team'], cc: ['dsg'], subj: '[회의록] 프로젝트 A 킥오프 회의', body: ['마케팅팀, 디자인팀 여러분, 박서연입니다.', '금일 진행한 프로젝트 A 킥오프 회의 내용을 공유드립니다.', '## 회의 결과', '캠페인은 4월 첫째 주에 오픈하기로 했습니다. 핵심 메시지는 “가볍게, 매일 쓰는 봄”을 가안으로 두고, 광고주 1차 미팅에서 의견을 받아 확정할 예정입니다.', '광고주 1차 미팅은 다음 주 화요일 14시, 당사 5층에서 진행합니다.', '## 담당 및 기한', '- 경쟁사 광고 조사: 이사원 / 이번 주 금요일', '- 카피 아이디어: 정하늘 / 다음 주 월요일', '- 무드보드: 디자인팀 문채원 / 다음 주 월요일', '누락되거나 수정이 필요한 내용이 있으면 회신 부탁드립니다.', '감사합니다.', '박서연 드림'] },
+  // ── 3일차 (재택)
+  { id: 'vpn', day: 2, tm: '08:35', from: 'it', to: ['all'], subj: '[IT지원] 재택근무 시 VPN 접속 및 보안 수칙 안내', body: ['임직원 여러분, IT지원팀입니다.', '재택근무 시 사내 시스템 접속 방법과 보안 수칙을 안내드립니다.', '사내 시스템은 반드시 VPN에 접속한 뒤 이용해 주시기 바랍니다. VPN 설치 가이드는 사내 포털 자료실에 있습니다.', '카페 등 공용 Wi-Fi에서는 사내 시스템 접속을 자제해 주시기 바랍니다. 업무 파일을 개인 이메일이나 개인 클라우드로 옮기는 것은 보안 규정상 금지되어 있습니다.', '접속 오류가 발생하면 IT지원팀(내선 1004)으로 연락 주시기 바랍니다.', '감사합니다.'] },
+  // ── 4일차 (출장)
+  { id: 'car', day: 3, tm: '07:50', from: 'ga', to: ['kim'], cc: ['me'], subj: '[총무팀] 법인차량 배차 확정 안내 (지방 출장)', body: ['김도윤 팀장님, 총무팀입니다.', '요청하신 지방 출장용 법인차량 배차가 확정되어 안내드립니다.', '- 차량: 12가 3456 (중형 세단, 흰색)', '- 사용 일시: 금일 08:00~19:00', '- 수령 위치: 지하 2층 B구역 법인차량 전용 주차면', '- 운전자: 마케팅팀 이사원 사원', '차량 키는 1층 안내데스크에서 받으시면 됩니다. 반납 시에는 주행거리와 유류 잔량을 차량 운행일지에 기재해 주시기 바랍니다. 하이패스 카드는 차량에 비치되어 있습니다.', '감사합니다.'] },
+  // ── 5일차
+  { id: 'capture', day: 4, tm: '08:58', from: 'park', to: ['me'], cc: ['kim'], subj: '[자료 공유] 경쟁사 봄 시즌 광고 사례 (3개 사)', att: ['경쟁사_봄시즌_광고사례.pptx (8.1MB)'], body: ['이사원 님, 박서연입니다.', '오늘 팀장님께 경쟁사 조사를 보고하신다고 들어, 작년 봄 시즌에 정리해 둔 자료를 공유드립니다.', '3개 사의 봄 시즌 디지털 광고 캡처와 집행 매체를 정리한 자료이며, 공유 폴더(\\\\nuri-fs\\마케팅팀\\프로젝트A\\01_조사)에도 올려 두었습니다.', '팀장님께서는 사례를 나열하는 것보다 “3개 사의 공통점 1가지와 당사가 차별화할 점 1가지”로 정리된 보고를 선호하십니다. 참고 부탁드립니다.', '감사합니다.', '박서연 드림'] },
+  { id: 'payday', day: 4, tm: '09:00', from: 'hr', to: ['all'], subj: '[인사팀] 급여 지급일 및 급여명세서 확인 방법 안내', body: ['임직원 여러분, 인사팀입니다.', '급여 지급 일정과 명세서 확인 방법을 안내드립니다.', '급여는 매월 20일에 지급되며, 지급일이 휴일이면 직전 영업일에 지급됩니다. 신규 입사자의 입사 월 급여는 입사일부터 일할 계산됩니다.', '급여명세서는 지급일 오후부터 사내 포털의 급여명세서 메뉴에서 확인할 수 있습니다. 국민연금, 건강보험, 장기요양보험, 고용보험, 소득세 및 지방소득세가 공제된 금액이 지급됩니다.', '급여 관련 문의는 인사팀(내선 2201)으로 부탁드립니다.', '감사합니다.'] },
+  { id: 'ws', day: 4, tm: '10:20', from: 'ga', to: ['div'], subj: '[총무팀] 마케팅본부 단합 워크숍 일정 안내 (이번 주 토요일)', body: ['마케팅본부 여러분, 총무팀입니다.', '이번 주 토요일 마케팅본부 단합 워크숍 일정을 안내드립니다.', '- 일시: 이번 주 토요일 09:00~18:00', '- 집결: 08:50 본사 정문 앞 (전세버스 이동)', '- 장소: 가평 연수원', '- 프로그램: 팀 대항 장기자랑, 족구, 레크리에이션', '편한 복장과 운동화를 준비해 주시기 바랍니다. 장기자랑은 팀별로 1개 이상 준비해야 합니다.', '불참하시는 경우 금일 18시까지 사유와 함께 총무팀으로 회신 부탁드립니다.', '감사합니다.'] },
+  { id: 'ad1', day: 4, tm: '11:47', from: 'spam', to: ['me'], subj: '(광고) [머니클럽] 직장인 재테크 무료 특강 - 선착순 100명 마감 임박!', body: ['(광고) 머니클럽 뉴스레터', '월급만으로는 부족하신가요? 사회초년생을 위한 재테크 무료 특강에 초대합니다!', '✔ 월급 통장 쪼개기  ✔ 첫 투자 시작하기  ✔ 연말정산 200% 활용법', '▶ 지금 바로 신청하기: www.moneyclub-mail.kr/seminar', '본 메일은 정보통신망법에 따라 수신 동의하신 분께 발송되는 광고성 메일입니다. 수신을 원하지 않으시면 [수신거부]를 눌러 주세요.'] },
+  { id: 'projPlan', day: 4, tm: '14:05', from: 'kim', to: ['team'], cc: ['dsg'], subj: '[프로젝트 A] 전체 일정표(안) v1 공유', att: ['프로젝트A_일정표_v1.xlsx (64KB)'], body: ['마케팅팀, 디자인팀 여러분, 김도윤입니다.', '킥오프 회의 논의 내용을 바탕으로 프로젝트 A 전체 일정표(안)를 작성하여 공유드립니다.', '1~2주차에는 경쟁사 조사와 카피 아이디어 도출을 진행하고, 2주차 광고주 1차 미팅에서 브리프 세부 내용을 확인합니다. 3주차에는 디자인 시안을 제작해 광고주 피드백을 받고, 4주차에 최종 시안 보고와 캠페인 런칭을 진행할 계획입니다.', '담당 항목의 기한이 비어 있는 경우 다음 주 월요일 오전까지 일정표에 직접 기입해 주시기 바랍니다.', '감사합니다.', '김도윤 드림'] },
+  // ── 6일차
+  { id: 'mood', day: 6, tm: '10:32', from: 'dsg', to: ['kim'], cc: ['park', 'me'], subj: '[디자인팀] 프로젝트 A 무드보드 초안 공유 및 의견 요청', att: ['ProjectA_Moodboard_v0.9.pdf (5.6MB)'], body: ['김도윤 팀장님, 디자인팀 문채원입니다.', '프로젝트 A 무드보드 초안을 공유드립니다.', '컬러는 봄 신제품 패키지에 맞춰 파스텔 그린과 크림 화이트 계열로 잡았습니다. 이미지는 자연광 위주의 밝은 일상 컷으로 구성했고, 타이포는 산세리프 계열에 여백을 넓게 두었습니다.', '내일 광고주 미팅 전에 방향성을 확인해 주시면, 의견을 반영하여 시안 작업을 진행하겠습니다.', '감사합니다.', '문채원 드림'] },
+  { id: 'clientConfirm', day: 6, tm: '16:15', from: 'han', to: ['kim'], cc: ['me'], subj: '[봄빛생활건강] 내일(화) 미팅 방문 일정 확인드립니다', body: ['누리컴퍼니 김도윤 팀장님, 안녕하십니까.', '봄빛생활건강 브랜드마케팅팀 한지수입니다.', '내일(화) 14시 미팅 관련하여 방문 일정을 확인드립니다. 당사에서는 서민재 팀장과 저, 2명이 누리컴퍼니 본사 5층으로 방문할 예정입니다.', '차량 1대(34나 5678)로 방문할 예정인데, 방문 차량 주차 등록이 가능한지 확인 부탁드립니다.', '미팅에서는 봄 신제품 라인업과 캠페인 핵심 메시지를 중심으로 말씀 나누고자 합니다.', '감사합니다.', '한지수 드림'] },
+  // ── 7일차 (광고주 미팅)
+  { id: 'lunchVote', day: 7, tm: '11:20', from: 'lee', to: ['team'], subj: '[마케팅팀] 금요일 팀 점심 장소 투표 안내 (~목 12시)', body: ['마케팅팀 여러분, 정하늘입니다.', '이번 주 금요일 팀 점심 장소를 정하기 위해 투표를 진행합니다.', '후보는 1층 국밥집, 회사 뒤 파스타 전문점, 길 건너 일식 덮밥집 세 곳입니다.', '원하시는 곳을 메일 회신이나 메신저로 알려 주시기 바랍니다. 투표는 목요일 12시에 마감합니다.', '감사합니다.', '정하늘 드림'] },
+  { id: 'clientMat', day: 7, tm: '17:48', from: 'han', to: ['kim'], cc: ['seo', 'park', 'me'], subj: '[봄빛생활건강] 금일 미팅 감사드리며, 브랜드 가이드 및 참고 자료 송부드립니다', att: ['봄빛_브랜드가이드_2026.pdf (12.4MB)', '봄신제품_3종_제품정보.zip (38.2MB)'], body: ['김도윤 팀장님, 봄빛생활건강 한지수입니다.', '오늘 바쁘신 가운데 미팅 시간을 내어 주셔서 감사합니다.', '미팅 중 말씀드린 봄빛생활건강 브랜드 가이드(2026년 개정판)와 봄 신제품 3종의 제품 정보 및 패키지 이미지를 첨부드립니다.', '오늘 전달드린 요청 사항은 내부 의견을 한 번 더 취합한 뒤, 추가 사항이 있으면 별도로 공유드리겠습니다.', '감사합니다.', '한지수 드림'] },
+  // ── 8일차
+  { id: 'fwdClient', day: 8, tm: '08:45', from: 'kim', to: ['me'], cc: ['park'], subj: 'FW: [봄빛생활건강] 금일 미팅 감사드리며, 브랜드 가이드 및 참고 자료 송부드립니다', quote: 'clientMat', body: ['이사원 님, 김도윤입니다.', '어제 광고주 미팅 후 한지수 과장님께서 보내 주신 메일을 전달드립니다.', '오늘 오전 중으로 어제 미팅 내용과 요청 사항을 정리하여 한지수 과장님께 메일을 보내 주시기 바랍니다. 서민재 팀장님, 저, 박서연 대리는 참조로 넣어 주십시오.', '요청 사항은 번호를 붙여 정리하고, 각 항목을 언제까지 어떻게 회신할지도 함께 적어 주시기 바랍니다.', '감사합니다.', '김도윤 드림'] },
+  { id: 'phish', day: 8, tm: '09:30', from: 'sec', to: ['all'], subj: '[보안 공지] 택배·급여명세서 사칭 피싱 메일 주의 안내', body: ['임직원 여러분, 정보시스템실 정보보안팀입니다.', '최근 택배 배송 조회와 급여명세서 확인을 사칭한 피싱 메일이 다수 유입되고 있어 주의를 당부드립니다.', '## 주요 특징', '해당 메일은 발신 주소가 회사 도메인(@nuricompany.co.kr)이 아닌 외부 도메인이며, “24시간 이내”, “즉시 확인” 등의 표현으로 긴급함을 강조합니다. 링크에 접속하면 사내 계정 ID와 비밀번호 입력을 요구합니다.', '## 대응 방법', '의심 메일의 링크를 누르거나 첨부파일을 실행하지 마시고, security@nuricompany.co.kr로 전달한 뒤 삭제해 주시기 바랍니다.', '이미 링크에 접속해 비밀번호를 입력하신 경우 즉시 비밀번호를 변경하고 정보보안팀(내선 1010)으로 연락 주시기 바랍니다.', '감사합니다.'] },
+  { id: 'phishFake', day: 8, tm: '10:02', from: 'fake', to: ['me'], subj: '[배송보류] 고객님의 택배가 주소 불일치로 보류 중입니다', body: ['고객님, 안녕하세요.', '고객님께 발송된 택배(운송장번호 6083-2291-4471)가 주소 정보 불일치로 배송 보류 중입니다.', '24시간 이내에 주소 확인이 되지 않을 경우 발송처로 자동 반송 처리됩니다.', '▶ 주소 확인 및 재배송 신청: http://kr-parcel-check.com/verify', '※ 본인 확인을 위해 회사 메일 계정 ID와 비밀번호 입력이 필요합니다.', '택배 배송조회센터'] },
+  // ── 9일차
+  { id: 'dinner', day: 9, tm: '08:50', from: 'kim', to: ['team'], subj: '[마케팅팀] 이달 팀 회식 일정 안내 (내일 19:00)', body: ['마케팅팀 여러분, 김도윤입니다.', '이달 팀 회식을 내일(금) 19시에 진행합니다. 이번 회식은 이사원 님 환영을 겸하며, 오재훈 본부장님도 1차에 참석하실 예정입니다. 참석 인원은 총 11명입니다.', '장소는 이사원 님이 금일 중 알아보고 예약한 뒤 공유할 예정입니다. 이사원 님은 룸이 있는 곳으로 후보를 정리하여 저에게 먼저 공유해 주시기 바랍니다.', '2차는 자율 참석입니다. 1차에 불참하시는 분은 내일 오전까지 박서연 대리에게 알려 주시기 바랍니다.', '감사합니다.', '김도윤 드림'] },
+  { id: 'midInvite', day: 9, tm: '09:10', from: 'park', to: ['team'], subj: '[회의 요청] 프로젝트 A 중간 점검 회의 - 금일 15:00', body: ['마케팅팀 여러분, 박서연입니다.', '프로젝트 A 중간 점검 회의를 진행합니다.', '- 일시: 금일 15:00~15:40', '- 장소: 5층 창가 쪽 회의실', '- 안건: 경쟁사 조사 결과 공유(이사원), 카피 후보 검토(정하늘), 광고주 요청 사항 반영 계획', '발표 자료는 14시까지 공유 폴더에 올려 주시기 바랍니다.', '감사합니다.', '박서연 드림'] },
+  { id: 'clientRe', day: 9, tm: '10:14', from: 'han', to: ['me'], cc: ['seo', 'kim', 'park'], subj: 'RE: [누리컴퍼니] 봄 신제품 캠페인 미팅 내용 정리 및 요청 사항 확인드립니다', body: ['이사원 님, 봄빛생활건강 한지수입니다.', '미팅 내용을 꼼꼼하게 정리해 주셔서 감사합니다. 보내 주신 내용은 내부에 공유했습니다.', '정리해 주신 요청 사항 중 두 가지에 대해 보완 의견을 드립니다.', '요청 2번 로고 크기는 내부 의견이 나뉘어 있어, 현재 크기의 A안과 1.5배 확대한 B안을 함께 받아 본 뒤 결정하고자 합니다.', '요청 3번 할인율 문구는 당사 법무팀 검토 결과 “최대 30%”가 아닌 “30% 할인”으로 명확하게 표기해야 합니다.', '나머지 사항은 정리해 주신 내용대로 진행 부탁드립니다.', '감사합니다.', '한지수 드림'],
+    quote: { from: 'me', to: ['han'], cc: ['seo', 'kim', 'park'], day: 8, tm: '11:36', subj: '[누리컴퍼니] 봄 신제품 캠페인 미팅 내용 정리 및 요청 사항 확인드립니다', body: ['한지수 과장님, 안녕하십니까. 누리컴퍼니 마케팅팀 이사원입니다.', '어제 미팅에 시간을 내어 주셔서 감사합니다. 미팅에서 말씀해 주신 요청 사항을 아래와 같이 정리하였습니다.', '1. 시안 전체 톤: 현재보다 밝게 조정', '2. 로고 크기: 확대 검토', '3. 할인율 문구: 눈에 띄게 강조', '4. 제품명 표기: 국문/영문 병기', '위 내용을 반영한 1차 시안은 다음 주 화요일까지 공유드리겠습니다. 누락되었거나 다르게 이해한 부분이 있으면 말씀 부탁드립니다.', '감사합니다.', '이사원 드림'] } },
+  // ── 11일차
+  { id: 'edu', day: 11, tm: '09:00', from: 'hr', to: ['all'], subj: '[인사팀] 2026년 법정의무교육 수강 안내 (이번 주 금요일까지)', body: ['임직원 여러분, 인사팀입니다.', '2026년 법정의무교육 수강을 안내드립니다.', '이번 교육은 직장 내 괴롭힘 예방, 성희롱 예방, 개인정보보호 3개 과정이며, 이번 주 금요일 18시까지 사내 포털의 교육 메뉴에서 수강하시면 됩니다. 과정별 수강 시간은 약 1시간입니다.', '법정의무교육은 전 임직원 필수 이수 과정으로, 기한 내 이수하지 않으면 소속 부서장께 별도로 안내됩니다.', '감사합니다.'] },
+  { id: 'snsMedia', day: 11, tm: '09:40', from: 'media', to: ['park'], cc: ['me', 'kim'], subj: '[온미디어랩] 봄빛생활건강 SNS 이벤트 게재 일정 및 소재 규격 안내', body: ['박서연 대리님, 온미디어랩 미디어플래닝팀 강유나입니다.', '금일 게재 예정인 봄빛생활건강 SNS 이벤트의 게재 일정과 소재 규격을 안내드립니다.', '이벤트는 금일 14시에 인스타그램과 페이스북에 동시 게재됩니다. 소재 규격은 피드 1080×1350px, 스토리 1080×1920px이며, 최종 소재는 금일 12시까지 전달 부탁드립니다.', '게재 이후에는 소재 수정이 어렵습니다. 문구와 할인율 등을 최종 검수한 뒤 전달해 주시기 바랍니다.', '감사합니다.', '강유나 드림'] },
+  { id: 'room', day: 11, tm: '10:05', from: 'choi', to: ['kim'], cc: ['me'], subj: '[협조 요청] 이번 주 목요일 14시 대회의실 예약 중복 건', body: ['김도윤 팀장님, 영업기획팀 최성민입니다.', '이번 주 목요일 14시 대회의실 예약이 마케팅팀과 중복된 것을 확인하여 연락드립니다.', '영업기획팀은 해당 시간에 외부 손님 일정이 없어 15시로 조정할 수 있습니다. 마케팅팀은 기존 시간대로 사용하시면 되고, 예약 시스템은 제가 수정해 두겠습니다.', '감사합니다.', '최성민 드림'] },
+  { id: 'design', day: 11, tm: '18:12', from: 'dsg', to: ['park', 'me'], cc: ['kim'], subj: '[디자인팀] 프로젝트 A 배너 시안 1차 전달드립니다', att: ['ProjectA_Banner_v1.pdf (9.8MB)'], body: ['박서연 대리님, 이사원 님, 디자인팀 문채원입니다.', '프로젝트 A 메인 배너 1차 시안을 전달드립니다.', '시안은 PC(1920×600)와 모바일(750×900) 2종입니다. 광고주 요청에 따라 로고는 현재 크기의 A안과 1.5배 확대한 B안으로 나누었고, 할인 문구는 “30% 할인”으로 표기했습니다.', '피드백은 내일(화) 15시까지 취합하여 한 번에 전달해 주시기 바랍니다. 수정 요청 시 어떤 요소를 어떻게 변경할지 구체적으로 적어 주시면 작업 시간을 줄일 수 있습니다.', '감사합니다.', '문채원 드림'] },
+  // ── 13일차
+  { id: 'card', day: 13, tm: '09:00', from: 'fin', to: ['all'], subj: '[재무팀] 법인카드 사용 및 지출 품의 규정 변경 안내', att: ['법인카드_사용규정_개정.pdf (540KB)'], body: ['임직원 여러분, 경영지원본부 재무팀입니다.', '다음 달 1일부터 법인카드 사용 및 지출 품의 규정이 변경되어 안내드립니다.', '건당 30만 원 이상 지출하는 경우 전자결재로 사전 품의를 받아야 합니다. 법인카드 사용 후에는 사용일로부터 3영업일 이내에 영수증과 사용 내역을 등록해 주시기 바랍니다.', '개인카드로 먼저 결제한 건은 원칙적으로 비용 처리가 되지 않으며, 불가피한 경우에는 사전 승인을 받아야 합니다.', '세부 내용은 첨부한 규정을 참고해 주시기 바랍니다.', '감사합니다.'] },
+  { id: 'design2', day: 13, tm: '09:40', from: 'dsg', to: ['park', 'me'], cc: ['kim'], subj: 'RE: [디자인팀] 프로젝트 A 배너 시안 1차 전달드립니다', att: ['ProjectA_Banner_v2.pdf (10.1MB)'], body: ['박서연 대리님, 이사원 님, 디자인팀 문채원입니다.', '어제 주신 피드백을 반영한 2차 시안을 전달드립니다.', '할인 문구는 기존 대비 2배로 키웠고, 배경 톤을 밝게 조정했으며, 제품명은 국문과 영문을 함께 표기했습니다. 로고는 광고주 선택을 위해 A안과 B안을 그대로 유지했습니다.', '추가 수정 사항이 있으면 내일 오전까지 말씀해 주시기 바랍니다.', '감사합니다.', '문채원 드림'] },
+  { id: 'shoot', day: 13, tm: '10:30', from: 'kim', to: ['team'], cc: ['dsg'], subj: '[프로젝트 A] 제품 촬영 일정 확정 및 소품 구매 요청', body: ['마케팅팀 여러분, 김도윤입니다.', '프로젝트 A 제품 촬영 일정이 확정되어 공유드립니다.', '촬영은 이번 주 금요일 10시부터 16시까지 2층 사내 스튜디오에서 진행하며, 봄 신제품 3종의 단독 컷과 연출 컷을 촬영합니다.', '촬영 소품 구매는 이사원 님이 담당해 주시기 바랍니다. 금일 중 견적을 받아 품의를 올려 주시고, 건당 30만 원 이상이면 사전 품의가 필요하다는 점 참고 바랍니다.', '감사합니다.', '김도윤 드림'] },
+  { id: 'cake', day: 13, tm: '13:10', from: 'ga', to: ['all'], subj: '[총무팀] 이달의 생일자 축하 다과 안내', body: ['임직원 여러분, 총무팀입니다.', '이달 생일을 맞은 임직원분들을 위한 축하 다과를 금일 15시 5층 탕비실에 준비했습니다.', '생일자가 아닌 분들도 함께 축하해 주시기 바랍니다.', '감사합니다.'] },
+  { id: 'vendor', day: 13, tm: '14:20', from: 'prop', to: ['me'], subj: '[스튜디오소품] 요청하신 촬영 소품 견적서 송부드립니다', att: ['견적서_누리컴퍼니_촬영소품.pdf (180KB)'], body: ['누리컴퍼니 이사원 님, 안녕하십니까. 스튜디오소품 영업팀입니다.', '요청하신 촬영 소품 견적서를 첨부드립니다.', '봄 테마 소품 세트(생화, 패브릭, 우드 트레이 등) 외 6종이며, 견적 금액은 412,000원(VAT 포함)입니다. 발주 후 2영업일 이내에 납품할 수 있고, 결제는 법인카드 또는 세금계산서 발행 후 계좌이체로 진행됩니다.', '견적 유효기간은 발행일로부터 14일입니다. 추가 문의 사항이 있으면 연락 부탁드립니다.', '감사합니다.'] },
+  // ── 14일차
+  { id: 'server', day: 14, tm: '16:00', from: 'it', to: ['all'], subj: '[IT지원] 정기 점검에 따른 메일 서비스 일시 중단 안내 (토 02:00~06:00)', body: ['임직원 여러분, IT지원팀입니다.', '메일 서버 정기 점검으로 이번 주 토요일 02시부터 06시까지 4시간 동안 메일 서비스가 일시 중단됩니다.', '점검 시간에는 메일 송수신과 모바일 메일 동기화가 되지 않습니다. 점검 중 외부에서 발송된 메일은 점검이 끝난 뒤 순차적으로 수신됩니다.', '업무에 참고해 주시기 바랍니다.', '감사합니다.'] },
+  // ── 15일차
+  { id: 'probation', day: 15, tm: '09:00', from: 'hr', to: ['me'], cc: ['kim'], subj: '[인사팀] 수습 평가 일정 및 자기평가서 제출 안내', body: ['이사원 님, 인사팀입니다.', '수습 기간 종료에 따른 평가 일정을 안내드립니다.', '자기평가서는 다음 주 목요일 18시까지 사내 포털의 인사평가 메뉴에서 제출해 주시기 바랍니다. 평가 항목은 업무 수행, 협업 및 소통, 조직 적응 세 가지이며, 구체적인 업무 사례를 중심으로 작성해 주시기 바랍니다.', '팀장 면담은 다음 주 금요일에 진행되며, 시간은 김도윤 팀장님께서 별도로 안내하실 예정입니다.', '감사합니다.'] },
+  { id: 'clientFin', day: 15, tm: '10:40', from: 'han', to: ['kim'], cc: ['me', 'park'], subj: '[봄빛생활건강] 최종 시안 보고 미팅 일정 및 참석자 확인드립니다', body: ['김도윤 팀장님, 봄빛생활건강 한지수입니다.', '다음 주 월요일 최종 시안 보고 미팅 관련하여 일정과 참석자를 확인드립니다.', '미팅은 월요일 14시 누리컴퍼니 본사 5층에서 진행하며, 당사에서는 서민재 팀장, 저, 디지털마케팅팀 1명까지 총 3명이 참석합니다.', '이번 미팅에서 최종 시안이 확정되면 바로 내부 결재를 진행할 예정입니다. 지난번 말씀드린 로고 A안과 B안 비교 자료도 함께 준비 부탁드립니다.', '감사합니다.', '한지수 드림'] },
+  { id: 'rehearsalFb', day: 15, tm: '17:20', from: 'park', to: ['me'], cc: ['kim'], subj: '[공유] 최종 보고 리허설 피드백 정리', body: ['이사원 님, 박서연입니다.', '오늘 리허설에서 나온 피드백을 정리하여 공유드립니다. 월요일 광고주 보고 전에 참고 부탁드립니다.', '1. 배경 설명보다 결론(최종 시안 제안)을 먼저 말씀해 주시기 바랍니다.', '2. 본문은 현재 8장에서 5장 이내로 줄이고, 나머지는 부록으로 분리해 주시기 바랍니다.', '3. 광고주 요청 사항은 지난 메일의 요청 번호와 반영 내용을 1:1로 대응시켜 보여 주시기 바랍니다.', '4. 바로 답하기 어려운 질문은 “확인 후 금일 중 회신드리겠습니다”로 답변하셔도 됩니다.', '고생 많으셨습니다.', '박서연 드림'] },
+  // ── 17일차
+  { id: 'intern', day: 17, tm: '08:50', from: 'hr', to: ['team'], subj: '[인사팀] 마케팅팀 인턴 입사 및 멘토 지정 안내', body: ['마케팅팀 여러분, 인사팀입니다.', '금일부터 마케팅팀에서 인턴 1명이 8주간 근무하게 되어 안내드립니다.', '담당 멘토는 마케팅팀 이사원 사원입니다. 인턴은 09시에 1층 안내데스크에서 출입증을 받은 뒤 09시 20분에 마케팅팀에 합류할 예정입니다.', '멘토께서는 첫 주 동안 사내 시스템 사용법, 근태 규정, 팀 업무 흐름을 안내해 주시기 바랍니다.', '감사합니다.'] },
+  { id: 'approve', day: 17, tm: '09:30', from: 'seo', to: ['kim'], cc: ['han', 'park', 'me'], subj: '[봄빛생활건강] 봄 신제품 캠페인 최종 시안 확정 및 향후 일정 안내', body: ['누리컴퍼니 김도윤 팀장님, 안녕하십니까.', '봄빛생활건강 브랜드마케팅팀 서민재입니다.', '어제 최종 시안 보고에 감사드립니다. 내부 결재가 완료되어 최종 시안 확정 내용을 안내드립니다.', '메인 배너는 로고 B안(1.5배 확대)으로 확정했으며, 캠페인은 내일(수) 00시에 오픈합니다. 오픈 이후 성과 리포트는 1주 단위로 공유 부탁드립니다.', '그동안 요청 사항을 꼼꼼하게 정리하고 반영해 주셔서 일정 내에 마무리할 수 있었습니다. 특히 이사원 님께서 매번 정리해 주신 메일이 내부 보고에 큰 도움이 되었습니다.', '남은 일정도 잘 부탁드립니다.', '감사합니다.', '서민재 드림'] },
+  { id: 'mediaStart', day: 17, tm: '15:00', from: 'media', to: ['park'], cc: ['me'], subj: '[온미디어랩] 봄빛생활건강 캠페인 매체 집행 개시 및 리포트 공유 방식 안내', body: ['박서연 대리님, 온미디어랩 강유나입니다.', '최종 시안이 확정되어 내일(수) 00시부터 매체 집행을 시작합니다.', '집행 매체는 인스타그램, 유튜브 범퍼 광고, 포털 디스플레이 광고입니다. 일일 리포트는 매일 오전 10시에, 주간 리포트는 매주 월요일에 메일로 보내 드리며, 노출수·클릭수·CTR·전환수·ROAS를 주요 지표로 보고드리겠습니다.', '집행 중 소재 교체가 필요하면 최소 1영업일 전에 요청해 주시기 바랍니다.', '감사합니다.', '강유나 드림'] },
+  // ── 18일차
+  { id: 'dailyRpt', day: 18, tm: '10:00', from: 'media', to: ['park'], cc: ['me'], subj: '[온미디어랩] 봄빛생활건강 캠페인 일일 리포트', att: ['일일리포트_봄빛.xlsx (88KB)'], body: ['박서연 대리님, 온미디어랩 강유나입니다.', '봄빛생활건강 캠페인 오픈 첫날 일일 리포트를 송부드립니다.', '노출수 1,284,300회, 클릭수 23,117회로 CTR은 1.80%입니다. 전환수는 412건, ROAS는 286%입니다.', '상세 데이터는 첨부 파일을 참고해 주시기 바랍니다.', '감사합니다.', '강유나 드림'] },
+  { id: 'internLunch', day: 18, tm: '11:05', from: 'lee', to: ['team'], subj: '[마케팅팀] 인턴 환영 점심 안내 (내일 12:00)', body: ['마케팅팀 여러분, 정하늘입니다.', '인턴 환영 점심을 내일(목) 12시 1층 국밥집에서 진행합니다. 8인석으로 예약해 두었습니다.', '멘토이신 이사원 님은 인턴과 함께 와 주시기 바랍니다.', '감사합니다.', '정하늘 드림'] },
+  { id: 'launchShare', day: 18, tm: '17:30', from: 'kim', to: ['team'], cc: ['boss'], subj: '[프로젝트 A] 캠페인 오픈 초기 성과 공유', att: ['ProjectA_초기성과리포트.xlsx (210KB)'], body: ['마케팅팀 여러분, 김도윤입니다.', '프로젝트 A 캠페인 오픈 초기 성과를 공유드립니다. (온미디어랩 리포트 기준)', '## 진행 내용', 'CTR은 1.8%로 목표(1.5%) 대비 120%를 기록했습니다. 매출은 목표 대비 90% 수준이며, 상세 페이지 이탈률이 높은 것이 원인으로 보입니다.', '## 향후 계획', '상세 페이지 개선안은 다음 주 월요일 주간 회의에서 논의하겠습니다. 각자 개선 아이디어를 1개씩 준비해 주시기 바랍니다.', '한 달 동안 고생 많으셨습니다.', '김도윤 드림'] },
+  // ── 19일차
+  { id: 'thanks', day: 19, tm: '09:10', from: 'boss', to: ['div'], subj: '[마케팅본부] 프로젝트 A 런칭에 대한 감사 인사', body: ['마케팅본부 여러분, 본부장 오재훈입니다.', '봄빛생활건강 봄 신제품 캠페인(프로젝트 A)이 일정에 맞춰 런칭되었습니다.', '광고주 측에서도 진행 과정 전반에 대해 감사 인사를 전해 왔습니다. 짧은 기간 동안 요청 사항을 빠짐없이 정리하고 대응해 준 마케팅팀과 디자인팀에 감사드립니다.', '이번 달 새로 합류한 이사원 님도 첫 프로젝트를 잘 마무리해 주었습니다.', '다음 달에도 잘 부탁드립니다.', '오재훈 드림'] },
+  { id: 'clientThanks', day: 19, tm: '11:20', from: 'han', to: ['me'], cc: ['kim'], subj: 'RE: [누리컴퍼니] 봄 신제품 캠페인 초기 성과 리포트 송부드립니다', body: ['이사원 님, 봄빛생활건강 한지수입니다.', '보내 주신 성과 리포트 잘 받았습니다. 내부 보고 자료로 그대로 활용하겠습니다.', '상세 페이지 이탈률 개선안이 정리되면 함께 공유 부탁드립니다.', '감사합니다.', '한지수 드림'],
+    quote: { from: 'me', to: ['han'], cc: ['kim'], day: 19, tm: '09:30', subj: '[누리컴퍼니] 봄 신제품 캠페인 초기 성과 리포트 송부드립니다', body: ['한지수 과장님, 안녕하십니까. 누리컴퍼니 마케팅팀 이사원입니다.', '봄 신제품 캠페인 오픈 초기 성과 리포트를 첨부드립니다.', 'CTR은 1.8%로 목표 대비 120%를 기록했으며, 매출은 목표 대비 90% 수준입니다. 매출 미달의 원인으로 보이는 상세 페이지 이탈률에 대해서는 개선안을 다음 주 중 별도로 공유드리겠습니다.', '감사합니다.', '이사원 드림'] } },
+  { id: 'paySoon', day: 19, tm: '16:00', from: 'hr', to: ['all'], subj: '[인사팀] 이달 급여 지급 안내 (내일 지급)', body: ['임직원 여러분, 인사팀입니다.', '이달 급여는 내일 오전 중 등록된 급여 계좌로 지급됩니다.', '급여명세서는 내일 오후부터 사내 포털의 급여명세서 메뉴에서 확인할 수 있습니다.', '급여 관련 문의는 인사팀(내선 2201)으로 부탁드립니다.', '감사합니다.'] },
 ];
 // 박 대리's to-do mail: the long first-day version, then a short list on ordinary days
-const PARK_MAIL_FIRST = { subj: MAILS[0].subj, body: MAILS[0].body };
-const MAIL_LINE = { excel: '예산표에 수식 틀린 칸이 있어요. F2로 확인해 주세요.', reply: '답장할 메일이 세 통 있어요.', phone: '오늘 거래처 전화가 올 거예요. 자리 전화 받아 주세요.', print: '회의 자료 5부 출력해서 회의실 테이블에 올리고, 회의실 세팅도 부탁해요.', minutes: '회의 때 회의록 부탁해요. 결정, 담당, 마감만.', parcel: '택배 오면 제 자리로 갖다줘요. 수량 꼭 세고요.', meeting: '김 팀장님이 회의 시간 잡아 달래요. 화이트보드 보면서요.' };
+const PARK_MAIL_FIRST = { subj: MAILS[0].subj, body: MAILS[0].body, att: MAILS[0].att };
+const MAIL_LINE = { excel: '3월 예산표에 수식 오류가 있는 셀이 있습니다. F2로 수식을 확인해 주시기 바랍니다.', reply: '회신이 필요한 메일이 3건 있습니다. 오전 중 처리 부탁드립니다.', phone: '금일 거래처에서 전화가 올 예정입니다. 자리 전화 응대 부탁드립니다.', deliver: '회의 전까지 회의실 조명과 온도를 맞추고, 회의 자료를 화면에 띄울 수 있도록 화면 공유 연결까지 확인해 주시기 바랍니다.', minutes: '회의 중 회의록 작성을 부탁드립니다. 결정 사항, 담당자, 기한만 정리하시면 됩니다.', parcel: '오후에 택배가 도착하면 수량을 확인한 뒤 제 자리로 전달 부탁드립니다.', meeting: '김 팀장님 요청으로 회의 일정 조율을 부탁드립니다. 화이트보드의 팀 일정을 참고해 주시기 바랍니다.' };
 function setParkMail() {
   if (today().quests === 'first') return Object.assign(MAILS[0], PARK_MAIL_FIRST);
-  const todo = MAIN.map((q) => MAIL_LINE[q.id] || (q.card ? `${q.title}. 김 팀장님이 기다리세요.` : null)).filter(Boolean);
+  const todo = MAIN.map((q) => MAIL_LINE[q.id] || (q.card ? q.mail || `${q.title} 진행 부탁드립니다.` : null)).filter(Boolean);
   Object.assign(MAILS[0], {
-    subj: `[요청] ${today().label} 할 일`,
-    body: ['박 대리예요. 오늘 할 일만 적을게요.', ...todo.map((t, k) => `${k + 1}) ${t}`), '다 되면 결론만 한 줄로 보고해 줘요. 6시 전에요.'],
+    subj: `[업무 요청] ${today().label} 진행 업무 공유`, att: [],
+    body: ['이사원 님, 마케팅팀 박서연입니다.', '## 금일 업무', '오늘 진행할 업무를 아래와 같이 공유드립니다.', ...todo.map((t, k) => `${k + 1}. ${t}`), '18시 전까지 마무리한 뒤 결과를 간단히 회신해 주시기 바랍니다.', '감사합니다.', '박서연 드림'],
   });
 }
+// 메일 주소록 (가상의 회사·광고주)
+const CO = 'nuricompany.co.kr', BB = 'bombit.co.kr';
+const MB = {
+  me: { n: '이사원', t: '마케팅팀', a: 'sawon.lee@' + CO },
+  kim: { n: '김도윤', r: '팀장', t: '마케팅팀', a: 'doyun.kim@' + CO, tel: '02-2140-3301' },
+  park: { n: '박서연', r: '대리', t: '마케팅팀', a: 'seoyeon.park@' + CO, tel: '02-2140-3314' },
+  lee: { n: '정하늘', r: '사원', t: '마케팅팀', a: 'haneul.jung@' + CO, tel: '02-2140-3318' },
+  choi: { n: '최성민', r: '과장', t: '영업기획팀', a: 'sungmin.choi@' + CO, tel: '02-2140-3420' },
+  boss: { n: '오재훈', r: '본부장', t: '마케팅본부', a: 'jaehoon.oh@' + CO, tel: '02-2140-3300' },
+  dsg: { n: '문채원', r: '선임', t: '디자인팀', a: 'chaewon.moon@' + CO, tel: '02-2140-3502' },
+  hr: { n: '인사팀', t: '경영지원본부', a: 'hr@' + CO, tel: '내선 2201' },
+  ga: { n: '총무팀', t: '경영지원본부', a: 'ga@' + CO, tel: '내선 2230' },
+  fin: { n: '재무팀', t: '경영지원본부', a: 'finance@' + CO, tel: '내선 2250' },
+  fac: { n: '시설팀', t: '경영지원본부', a: 'facility@' + CO, tel: '내선 2240' },
+  it: { n: 'IT지원팀', t: '정보시스템실', a: 'helpdesk@' + CO, tel: '내선 1004' },
+  sec: { n: '정보보안팀', t: '정보시스템실', a: 'security@' + CO, tel: '내선 1010' },
+  team: { n: '마케팅팀', a: 'mkt@' + CO, list: 1 },
+  div: { n: '마케팅본부', a: 'mkt-div@' + CO, list: 1 },
+  all: { n: '누리컴퍼니 전 임직원', a: 'all@' + CO, list: 1 },
+  han: { n: '한지수', r: '과장', t: '브랜드마케팅팀', co: '봄빛생활건강(주)', a: 'jisoo.han@' + BB, tel: '02-6012-7731' },
+  seo: { n: '서민재', r: '팀장', t: '브랜드마케팅팀', co: '봄빛생활건강(주)', a: 'minjae.seo@' + BB, tel: '02-6012-7702' },
+  media: { n: '강유나', r: '차장', t: '미디어플래닝팀', co: '온미디어랩', a: 'yuna.kang@onmedialab.co.kr', tel: '02-3445-8810' },
+  prop: { n: '스튜디오소품', t: '영업팀', co: '스튜디오소품', a: 'sales@studio-props.co.kr', tel: '031-922-4410' },
+  fake: { n: '택배 배송조회센터', a: 'notice@kr-parcel-check.com', ext: 1 },
+  spam: { n: '머니클럽', a: 'news@moneyclub-mail.kr', ext: 1 },
+};
+const who = (k) => (MB[k].r ? `${MB[k].n} ${MB[k].r}` : MB[k].n);
+const whoFull = (k) => `${who(k)}${MB[k].co ? ' / ' + MB[k].co : ''} <${MB[k].a}>`;
+const fmtTm = (tm) => { const [h, m] = tm.split(':').map(Number); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(m).padStart(2, '0')}`; };
+const mailSig = (k) => {
+  const p = MB[k]; if (!p || p.ext || p.list || k === 'me') return null;
+  return p.r ? [`${p.n} ${p.r}`, `${p.co || '누리컴퍼니'} ${p.t}`, `T. ${p.tel}  |  E. ${p.a}`] : [`${p.co || '누리컴퍼니'} ${p.t} ${p.n}`, `${p.tel}  |  ${p.a}`];
+};
 const readMail = new Set();
-const visibleMail = () => MAILS.filter((m) => !m.when || m.when());
+// 박 대리 메일이 맨 위, 그다음 최근에 온 메일 순서. 지난날 받은 메일은 이미 읽은 걸로 보여요.
+const mailDay = (m) => (m.id === 'park' ? R.day : m.day == null ? 0 : m.day);
+const mailKey = (m) => mailDay(m) * 10000 + Number((m.tm || '09:00').replace(':', ''));
+const visibleMail = () => MAILS.filter((m) => (!m.when || m.when()) && mailDay(m) <= R.day)
+  .sort((a, b) => (a.id === 'park' ? -1 : b.id === 'park' ? 1 : mailKey(b) - mailKey(a)));
+const isUnread = (m) => !readMail.has(m.id) && (m.id === 'park' || mailDay(m) === R.day);
+const mailDate = (d, tm) => `${(DAYS[d] || {}).label || ''} ${fmtTm(tm || '09:00')}`;
 function openMail() { S.mailOpen = true; $('mail').hidden = false; showMail(visibleMail()[0].id); }
+function mailHead(m, d) {
+  const dl = document.createElement('dl'); dl.className = 'mhdr';
+  const row = (k, v) => { if (!v) return; const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); };
+  row('보낸 사람', whoFull(m.from));
+  row('받는 사람', (m.to || ['me']).map(who).join(', '));
+  row('참조', (m.cc || []).map(who).join(', '));
+  row('날짜', mailDate(d, m.tm));
+  return dl;
+}
+function mailParas(lines) {
+  return lines.map((t) => {
+    const p = document.createElement('p');
+    if (t.startsWith('## ')) { p.className = 'mh'; t = t.slice(3); } else if (/^\s{2}/.test(t)) p.className = 'ind';
+    p.textContent = t.trim(); return p;
+  });
+}
 function showMail(id) {
   readMail.add(id);
-  $('mail-list').replaceChildren(...visibleMail().map((m) => {
+  const list = visibleMail(), unread = list.filter(isUnread).length;
+  $('mail-title').textContent = `사내 메일 · 받은편지함 ${list.length}` + (unread ? ` · 안 읽음 ${unread}` : '');
+  $('mail-list').replaceChildren(...list.map((m) => {
     const li = document.createElement('li'), b = document.createElement('button');
-    b.type = 'button'; b.id = 'mail-' + m.id; b.setAttribute('aria-current', String(m.id === id)); if (!readMail.has(m.id)) b.classList.add('unread');
-    const f = document.createElement('span'); f.className = 'from'; f.textContent = m.from;
+    b.type = 'button'; b.id = 'mail-' + m.id; b.setAttribute('aria-current', String(m.id === id)); if (isUnread(m)) b.classList.add('unread');
+    const f = document.createElement('span'); f.className = 'from'; f.textContent = who(m.from);
+    const w = document.createElement('em'); w.textContent = mailDay(m) === R.day ? fmtTm(m.tm || '09:00') : (DAYS[mailDay(m)] || {}).label; f.append(w);
     const s = document.createElement('span'); s.className = 'subj'; s.textContent = m.subj;
     b.append(f, s); b.addEventListener('click', () => showMail(m.id)); li.append(b); return li;
   }));
   const m = MAILS.find((x) => x.id === id), art = $('mail-read');
   const h = document.createElement('h3'); h.textContent = m.subj;
-  const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = `보낸 사람 ${m.from} · 받는 사람 신입 사원`;
-  art.replaceChildren(h, meta, ...m.body.map((t) => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  const parts = [h, mailHead(m, mailDay(m))];
+  if (m.att && m.att.length) {
+    const a = document.createElement('div'); a.className = 'matt';
+    const lab = document.createElement('b'); lab.textContent = `첨부 ${m.att.length}개`; a.append(lab);
+    m.att.forEach((n) => { const s = document.createElement('span'); s.textContent = n; a.append(s); });
+    parts.push(a);
+  }
+  parts.push(...mailParas(m.body));
+  const sig = mailSig(m.from);
+  if (sig) { const s = document.createElement('div'); s.className = 'msig'; sig.forEach((t) => s.append(el('div', null, t))); parts.push(s); }
+  const q = typeof m.quote === 'string' ? MAILS.find((x) => x.id === m.quote) : m.quote;
+  if (q) {
+    const box = document.createElement('div'); box.className = 'mquote';
+    const qh = document.createElement('div'); qh.className = 'qh';
+    ['-----원본 메시지-----', `보낸 사람: ${whoFull(q.from)}`, `보낸 날짜: ${mailDate(q.day, q.tm)}`, `받는 사람: ${(q.to || ['me']).map(who).join(', ')}`, q.cc && q.cc.length ? `참조: ${q.cc.map(who).join(', ')}` : '', `제목: ${q.subj}`]
+      .filter(Boolean).forEach((t) => qh.append(el('div', null, t)));
+    box.append(qh, ...mailParas(q.body));
+    parts.push(box);
+  }
+  art.replaceChildren(...parts); art.scrollTop = 0;
   if (id === 'park') complete('mail');
 }
 function closeMail() { S.mailOpen = false; $('mail').hidden = true; }
@@ -3691,7 +4098,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 const PEOPLE = {
   kim: { name: '김 팀장', josa: '과', coffee: 12, pos: () => kim.root.position, h: 2.2 },
   park: { name: '박 대리', josa: '와', coffee: 12, pos: () => PARK, h: 1.95 },
-  lee: { name: '이 사원', josa: '과', coffee: 2, pos: () => LEE, h: 1.95 },
+  lee: { name: '정 사원', josa: '과', coffee: 2, pos: () => LEE, h: 1.95 },
   choi: { name: '최 과장', josa: '과', coffee: 10, pos: () => choi.root.position, h: 2.2 },
   boss: { name: '부서장', josa: '과', coffee: 8, pos: () => POS.boss, h: 1.75 },
   jay: { name: GUEST_NAME, josa: '와', coffee: 10, pos: () => jay.root.position, h: 2.2 },
@@ -3701,7 +4108,7 @@ function level(v) { let i = 0; LEVELS.forEach((l, k) => { if (v >= l.min) i = k;
 const LV_LINES = {
   kim: ['아직은 봐주는 거예요. 곧 하나하나 볼 거예요.', '적응은 돼요? 모르는 건 그때그때 물어요. 몰아서 말고.', '요즘 실수가 줄었네요. 아직 세 개쯤 남았지만.', '이번 주 피드백 하나. 잘하고 있어요. …나머지 둘은 다음 주에.'],
   park: ['(헤드폰을 한쪽만 벗으며) 네. 용건이 뭐예요?', '할 일은 6시 전에 끝내요. 그게 제 원칙이에요. 신입도 그렇게 해요.', '점심은 혼자 먹는 게 편해요. 신경 쓰지 마요, 진짜로.', '…가끔은 같이 먹어도 괜찮을 것 같네요. 가끔요. 6시 전에만.'],
-  lee: ['아, 아, 안녕하세요! 이 사원입니다! …죄송해요, 너무 컸죠.', '저도 들어온 지 얼마 안 돼서요. 실수해도 같이 수습해요. 제가 수습 전문이에요.', '오늘 실수 세 번밖에 안 했어요! 어제는 일곱 번이었거든요.', '동기 생긴 것 같아서 너무 좋아요. 제가 망치면 꼭 말려 줘요!'],
+  lee: ['아, 아, 안녕하세요! 정 사원입니다! …죄송해요, 너무 컸죠.', '저도 들어온 지 얼마 안 돼서요. 실수해도 같이 수습해요. 제가 수습 전문이에요.', '오늘 실수 세 번밖에 안 했어요! 어제는 일곱 번이었거든요.', '동기 생긴 것 같아서 너무 좋아요. 제가 망치면 꼭 말려 줘요!'],
   choi: ['아, 신입? 반가워요. …오늘 첫날이었어요? 몰랐네.', '사무실 길은 익혔어요? 나는 3년째 회의실 헷갈려요, 하하.', '모르는 거 있으면 나한테 물어봐요. 나도 모르면 같이 모르면 되지.', '우리 신입, 내가 키웠다고 소문낼 거예요. …근데 내가 뭘 해 줬더라?'],
 };
 function addAff(id, n) {
@@ -3763,7 +4170,7 @@ const BOSS_LINES = [
   '문은 늘 열려 있어요. 진짜로요. 문고리가 고장 나서 안 닫히거든요. 하하.',
   '김 팀장 꼼꼼하죠? 나도 결재 올리면 빨간 펜이 와요. 내가 부서장인데.',
   '박 대리는 6시면 사라지더라고요. 일은 다 해 놓고. 그게 프로예요.',
-  '이 사원은 열심히 하는 게 보여요. 조금만 덜 긴장하면 좋을 텐데.',
+  '정 사원은 열심히 하는 게 보여요. 조금만 덜 긴장하면 좋을 텐데.',
   '최 과장이 내 이름을 아직도 가끔 틀려요. 15년째예요.',
   '탕비실 간식은 오후 3시에 채워져요. 그 전에 다 먹으면 안 돼요. 나도 참고 있어요.',
 ];
@@ -3946,7 +4353,7 @@ const GAMES = {
     g.limit = timeFor(30);
     g.lesson = '회의는 11시에 시작해도 준비는 10시 50분에 끝나 있어야 해요.';
     $('g-title').textContent = '대회의실 A · 10:50';
-    $('g-task').textContent = '자료를 내려놓았어요. 회의 전에 네 가지를 세팅해요. 순서는 상관없어요.';
+    $('g-task').textContent = '자료는 출력하지 않고 화면으로 띄워요. 회의 전에 네 가지를 세팅해요. 순서는 상관없어요.';
     const hiccup = anyOf(['battery', 'usbc', 'sleep', 'booking']);
     const src = anyOf(['HDMI1', 'HDMI2']);
     const st = { sw: [false, false], mode: 'off', temp: 18, tvOn: false, tvSrc: null, cable: false, awake: true, slept: false, disp: null, batt: hiccup !== 'battery', gender: hiccup !== 'usbc', booked: hiccup !== 'booking' };
@@ -3985,7 +4392,7 @@ const GAMES = {
       const rpc = el('div', 'rm-row');
       rpc.append(btn(st.cable ? '케이블 연결됨' : '케이블 연결', st.cable, () => {
         if (st.cable) return;
-        if (!st.gender) { AU.play('wrong'); showPop('노트북 단자가 USB-C예요. HDMI 케이블이 안 맞아요.', [['이 사원에게 젠더 빌리기 (+4초)', () => { g.t += 4; st.gender = true; st.cable = true; addAff('lee', 2); }]]); return; }
+        if (!st.gender) { AU.play('wrong'); showPop('노트북 단자가 USB-C예요. HDMI 케이블이 안 맞아요.', [['정 사원에게 젠더 빌리기 (+4초)', () => { g.t += 4; st.gender = true; st.cable = true; addAff('lee', 2); }]]); return; }
         st.cable = true; AU.play('click');
         if (hiccup === 'sleep' && !st.slept) { st.slept = true; st.awake = false; }
         render();
@@ -4026,7 +4433,7 @@ const GAMES = {
     g.limit = timeFor(45);
     $('g-title').textContent = '팀 캘린더 · 다음 주';
     $('g-task').textContent = '네 명 모두 비는 1시간을 골라요. 아래 조건도 지켜야 해요. 기회는 3번이에요.';
-    const PPL = [['김 팀장', '#2f5d9e'], ['박 대리', '#d9663a'], ['이 사원', '#3f8a5a'], ['최 과장', '#8a6cc4']];
+    const PPL = [['김 팀장', '#2f5d9e'], ['박 대리', '#d9663a'], ['정 사원', '#3f8a5a'], ['최 과장', '#8a6cc4']];
     const DAYS = ['월', '화', '수', '목', '금'], HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17];
     const hi = (h) => HOURS.indexOf(h);
     const busy = PPL.map(() => DAYS.map(() => HOURS.map(() => Math.random() < 0.3)));
@@ -4079,21 +4486,21 @@ const GAMES = {
       ['김 팀장', '신제품 출시일은 5월 20일로 확정할게요.', '결정'],
       ['박 대리', '홍보 포스터 시안은 제가 다음 주 화요일까지 준비할게요.', '담당·마감'],
       ['최 과장', '예산은 지난번보다 10% 줄여서 가기로 하죠.', '결정'],
-      ['김 팀장', 'SNS 이벤트는 이 사원이 맡아 주세요.', '담당'],
-      ['이 사원', '고객 설문 결과는 금요일까지 공유드릴게요.', '마감'],
+      ['김 팀장', 'SNS 이벤트는 정 사원이 맡아 주세요.', '담당'],
+      ['정 사원', '고객 설문 결과는 금요일까지 공유드릴게요.', '마감'],
       ['최 과장', '다음 회의는 목요일 오후 2시예요.', '일정'],
       ['박 대리', '인쇄 업체는 한빛인쇄로 정했어요.', '결정'],
     ];
     const FILLER = [
       ['최 과장', '오늘 커피 누가 사 왔어요? 맛있네요.'],
-      ['이 사원', '창밖에 비 오려나 봐요.'],
+      ['정 사원', '창밖에 비 오려나 봐요.'],
       ['김 팀장', '음… 그건 나중에 다시 얘기해 보죠.'],
       ['박 대리', '어제 축구 보셨어요? 마지막에 대박이던데.'],
-      ['이 사원', '잠깐만요, 프로젝터가 안 켜지네요.'],
+      ['정 사원', '잠깐만요, 프로젝터가 안 켜지네요.'],
       ['최 과장', '그 부분은 저도 잘 모르겠네요.'],
       ['박 대리', '예전에도 비슷한 걸 해 봤던 것 같은데…'],
     ];
-    const COLOR = { '김 팀장': '#2f5d9e', '박 대리': '#d9663a', '이 사원': '#3f8a5a', '최 과장': '#8a6cc4' };
+    const COLOR = { '김 팀장': '#2f5d9e', '박 대리': '#d9663a', '정 사원': '#3f8a5a', '최 과장': '#8a6cc4' };
     const keys = shuffle(KEYS).slice(0, 5).map(([who, t, tag]) => ({ who, t, tag }));
     const lines = shuffle([...keys, ...shuffle(FILLER).slice(0, 6).map(([who, t]) => ({ who, t, tag: null }))]);
     g.limit = Math.ceil(lines.length * win + 0.5);
@@ -4273,7 +4680,7 @@ const GAMES = {
     g.limit = timeFor(40);
     $('g-title').textContent = '택배 분류 · 5층 마케팅팀';
     $('g-task').textContent = '송장을 보고 받는 사람 칸에 넣어요. 5층 마케팅팀 것이 아니면 반송이에요.';
-    const PPL = [['kim', '김 팀장'], ['park', '박 대리'], ['lee', '이 사원'], ['choi', '최 과장']];
+    const PPL = [['kim', '김 팀장'], ['park', '박 대리'], ['lee', '정 사원'], ['choi', '최 과장']];
     const FROM = ['문구나라', '오피스몰', '한빛인쇄', '바른가구', '커피상회', '누리광고'];
     const ITEMS = ['A4 용지 5박스', '토너 카트리지', '명함 500매', '모니터 받침대', '원두 1kg', '샘플 포스터', '케이블 정리함'];
     const list = [];
@@ -4330,20 +4737,22 @@ function optList(opts, onPick) {
 
 // interaction points
 const INTER = [
+  // first so it wins a tie with the spot's usual action (김 팀장 talk, the door, the whiteboard)
+  { id: 'quest', pos: () => curQ().target(), r: 1.9, get h() { return curQ() ? curQ().h : 2; }, label: () => `${curQ().title} · ${AT_NAME[curQ().at]}`, act: () => (S.hand ? toast('손에 든 것부터 내려놓고 와요.') : openQuestCard()), when: () => !!(curQ() && curQ().card && AT_FREE.includes(curQ().at)) },
   { id: 'kim', pos: () => kim.root.position, r: 1.7, h: 2.05, label: () => (cur() === 'greet' ? '인사하기 · 김 팀장' : '말 걸기 · 김 팀장'), act: talkKim },
   { id: 'park', pos: () => PARK, r: 1.6, h: 1.85, label: () => (S.parkGone ? '포스트잇 보기 · 박 대리 자리' : cur() === 'report' ? '보고하기 · 박 대리' : cur() === 'parcel' && S.hand === 'parcel' ? '택배 전하기 · 박 대리' : '말 걸기 · 박 대리'), act: talkPark },
-  { id: 'lee', pos: () => LEE, r: 1.6, h: 1.85, label: () => (S.side.water === 'active' && S.hand === 'cup' ? '물 건네기 · 이 사원' : '말 걸기 · 이 사원'), act: talkLee },
+  { id: 'lee', pos: () => LEE, r: 1.6, h: 1.85, label: () => (S.side.water === 'active' && S.hand === 'cup' ? '물 건네기 · 정 사원' : '말 걸기 · 정 사원'), act: talkLee },
   { id: 'choi', pos: () => choi.root.position, r: 1.7, h: 2.05, label: () => (S.hand === 'card' ? '사원증 돌려주기 · 최 과장' : '말 걸기 · 최 과장'), act: talkChoi },
   ...idlers.map((p, k) => ({ id: 'idle' + k, pos: () => p.root.position, r: 1.4, h: 2.0, label: () => '말 걸기 · 동료', act: () => talkIdle(p) })),
   { id: 'chair', pos: () => MINE, r: 1.4, h: 1.3, label: () => '앉기 · 내 자리', act: sitDown },
-  { id: 'copier', pos: () => POS.copier, r: 1.4, h: 1.5, label: () => '출력하기 · 복합기', act: useCopier },
+  { id: 'copier', pos: () => POS.copier, r: 1.4, h: 1.5, label: () => '복합기', act: useCopier },
   { id: 'purifier', pos: () => POS.purifier, r: 1.3, h: 1.5, label: () => (S.hand === 'cup' ? '물 마시기 · 정수기' : '물 받기 · 정수기'), act: usePurifier },
   { id: 'jay', pos: () => jay.root.position, r: 1.9, h: 2.05, label: () => (WOO ? (wooDue() ? '이야기 듣기 · 우 대리 !' : S.jayTalks ? '말 걸기 · 우 대리' : '인사하기 · 우 대리') : S.jayTalks ? '말 걸기 · 윤 대리 (신사업TF)' : '인사하기 · 윤 대리 (신사업TF)'), act: talkJay },
   { id: 'boss', pos: () => POS.boss, r: 2.0, h: 1.75, label: () => (S.bossTalks ? '말 걸기 · 부서장' : '인사드리기 · 부서장'), act: talkBoss },
   { id: 'snack', pos: () => POS.snack, r: 1.3, h: 1.7, label: () => '간식 먹기 · 간식 선반', act: useSnack },
   { id: 'sink', pos: () => POS.sink, r: 1.3, h: 1.3, label: () => '손 씻기 · 세면대', act: useSink },
   { id: 'stall', pos: () => POS.stall, r: 1.8, h: 1.9, label: () => '노크하기 · 화장실 칸', act: knockStall },
-  { id: 'table', pos: () => POS.table, r: 3.0, h: 1.2, label: () => (cur() === 'minutes' ? '회의 참석하기 · 회의록' : curQ() && curQ().at === 'table' ? curQ().title + ' · 회의실' : '자료 놓기 · 회의실 테이블'), act: useTable, when: () => S.hand === 'papers' || cur() === 'minutes' || (curQ() && curQ().at === 'table') },
+  { id: 'table', pos: () => POS.table, r: 3.0, h: 1.2, label: () => (cur() === 'minutes' ? '회의 참석하기 · 회의록' : curQ() && curQ().at === 'table' ? curQ().title + ' · 회의실' : '회의실 세팅하기 · 불, 온도, 화면'), act: useTable, when: () => cur() === 'deliver' || cur() === 'minutes' || (curQ() && curQ().at === 'table') },
   { id: 'phone', pos: () => POS.phone, r: 1.5, h: 1.15, label: () => '전화 받기 · 내 자리', act: answerPhone, when: () => cur() === 'phone' && gameT >= S.ringAt },
   { id: 'courier', pos: () => POS.courier, r: 1.6, h: 2.05, label: () => '택배 받기 · 택배 기사님', act: useCourier, when: () => cur() === 'parcel' && !S.parcelTaken },
   { id: 'board', pos: () => POS.board, r: 1.8, h: 2.2, label: () => (cur() === 'meeting' ? '회의 일정 잡기 · 화이트보드' : '일정 보기 · 화이트보드'), act: useBoard },
@@ -4374,7 +4783,7 @@ function handleAction() {
 $('prompt').addEventListener('click', () => handleAction());
 $('prompt2').addEventListener('click', () => { if (S.seated && !uiBlocked()) standUp(); });
 
-const TAGS = [['kim', '김 팀장', () => kim.root.position, 2.2], ['park', '박 대리', () => PARK, 1.95], ['lee', '이 사원', () => LEE, 1.95], ['choi', '최 과장', () => choi.root.position, 2.2], ['jay', GUEST_NAME + GUEST_TF, () => jay.root.position, 2.2]]
+const TAGS = [['kim', '김 팀장', () => kim.root.position, 2.2], ['park', '박 대리', () => PARK, 1.95], ['lee', '정 사원', () => LEE, 1.95], ['choi', '최 과장', () => choi.root.position, 2.2], ['jay', GUEST_NAME + GUEST_TF, () => jay.root.position, 2.2]]
   .map(([id, name, pos, h]) => { const el = document.createElement('div'); el.className = 'tag'; el.textContent = name; el.hidden = true; $('tags').append(el); return { id, el, pos, h }; });
 const scr = new THREE.Vector3();
 function placeAt(el, x, y, z) {
@@ -4416,7 +4825,7 @@ function encLine(id) {
 // 10%: the meeting turns into a small favour (the existing side quests)
 function encFavor(id) {
   if (Math.random() >= 0.1) return null;
-  if (id === 'lee' && S.side.water === 'none') return { text: '저, 혹시… 물 한 잔만 갖다주실 수 있어요? 키보드에 쏟은 뒤로 정수기 가기가 무서워서요.', yes: '갖다줄게요', go: () => { S.side.water = 'active'; toast('새 부탁: 이 사원에게 물 갖다주기'); renderQuest(); } };
+  if (id === 'lee' && S.side.water === 'none') return { text: '저, 혹시… 물 한 잔만 갖다주실 수 있어요? 키보드에 쏟은 뒤로 정수기 가기가 무서워서요.', yes: '갖다줄게요', go: () => { S.side.water = 'active'; toast('새 부탁: 정 사원에게 물 갖다주기'); renderQuest(); } };
   if (id === 'choi' && S.side.card === 'none' && today().quests === 'first' && !S.cardPicked) return { text: '신입, 혹시 내 사원증 못 봤어요? 아침엔 있었는데…', yes: '찾아볼게요', go: () => { S.side.card = 'active'; toast('새 부탁: 최 과장 사원증 찾아주기'); renderQuest(); } };
   return null;
 }
@@ -4635,7 +5044,7 @@ function step(dt) {
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05);
   step(dt);
-  renderer.render(scene, camera);
+  if (!cardDay) renderer.render(scene, camera); // 카드 날엔 3D가 안 보이니 그리지 않아요 (휴대폰 배터리 절약)
   fpsAcc += dt; fpsN++;
   if (fpsAcc > 0.5) { fpsEl.textContent = Math.round(fpsN / fpsAcc) + ' fps'; drawEl.textContent = renderer.info.render.calls + ' draw · ' + Math.round(renderer.info.render.triangles / 1000) + 'k tri'; fpsAcc = 0; fpsN = 0; }
   requestAnimationFrame(frame);
